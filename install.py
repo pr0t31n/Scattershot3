@@ -12,6 +12,7 @@ import platform
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 import urllib.request
 
 # ---------------------------------------------------------------------------
@@ -23,6 +24,44 @@ Y  = "\033[1;33m"
 B  = "\033[1;34m"
 C  = "\033[1;36m"
 W  = "\033[0m"
+
+# ── GitHub download fallbacks (shared/pr0t31n_netfallback.py) ────────────────
+# raw.githubusercontent.com and the release-asset CDN go down (or trickle at
+# ~15 KB/s) independently of github.com.  _gh_preflight() checks them once at
+# startup; _gh_fetch() routes a download through local clones, jsDelivr, the
+# GitHub contents API and configured mirrors when they are down.  Degrades to
+# plain urllib if the Shared repo is not installed.
+def _netfb():
+    for _d in (str(Path(__file__).resolve().parent.parent / "shared"),
+               "/opt/pr0t31n/shared"):
+        if os.path.isdir(_d) and _d not in sys.path:
+            sys.path.insert(0, _d)
+    try:
+        import pr0t31n_netfallback
+        return pr0t31n_netfallback
+    except Exception:
+        return None
+
+
+def _gh_preflight() -> None:
+    _nf = _netfb()
+    if _nf is not None:
+        _nf.preflight()
+
+
+def _gh_fetch(url: str, dest, timeout: int = 120) -> bool:
+    """Download *url* to *dest* with GitHub fallbacks.  True on success."""
+    _nf = _netfb()
+    if _nf is not None:
+        return _nf.fetch(url, str(dest), timeout=timeout)
+    try:
+        import urllib.request as _ur
+        with _ur.urlopen(url, timeout=timeout) as _r, open(str(dest), "wb") as _f:
+            shutil.copyfileobj(_r, _f)
+        return True
+    except Exception:
+        return False
+
 
 def banner(msg):  print(f"\n{B}{'='*60}{W}\n{C}  {msg}{W}\n{B}{'='*60}{W}")
 def info(msg):    print(f"{G}[+]{W} {msg}")
@@ -322,9 +361,16 @@ def install_metasploit():
         return
     info("Installing Metasploit via msfinstall …")
     try:
-        r = subprocess.run(
-            ["sh", "-c", "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > /tmp/msfinstall && chmod 755 /tmp/msfinstall && /tmp/msfinstall"],
-            check=False, timeout=600)
+        # Bootstrap script lives on raw.githubusercontent.com — fetch it with
+        # fallbacks (jsDelivr / GitHub API); msfinstall itself pulls packages
+        # from Rapid7's own repos, not GitHub.
+        _msf_url = ("https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/"
+                    "config/templates/metasploit-framework-wrappers/msfupdate.erb")
+        if not _gh_fetch(_msf_url, "/tmp/msfinstall"):
+            warn("Could not download msfinstall bootstrap from any source")
+            return
+        os.chmod("/tmp/msfinstall", 0o755)
+        r = subprocess.run(["/tmp/msfinstall"], check=False, timeout=600)
         if r.returncode == 0 and _find_msf():
             info("  ✓ metasploit installed")
         else:
@@ -354,7 +400,9 @@ def install_nbtscan_from_source():
     with tempfile.TemporaryDirectory() as td:
         tarball = os.path.join(td, "nbtscan.tar.gz")
         try:
-            urllib.request.urlretrieve(url, tarball)
+            # codeload.github.com archive — _gh_fetch adds timeout + retry
+            if not _gh_fetch(url, tarball):
+                raise RuntimeError("download failed")
         except Exception as e:
             warn(f"nbtscan download failed: {e}")
             return
@@ -767,12 +815,11 @@ def install_rustscan_from_github():
     with tempfile.TemporaryDirectory() as td:
         outer_zip = os.path.join(td, asset_name)
         info(f"Downloading {url} …")
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "scattershot3-installer/1.0"})
-            with urllib.request.urlopen(req, timeout=180) as r, open(outer_zip, "wb") as f:
-                shutil.copyfileobj(r, f)
-        except Exception as e:
-            error(f"Download failed: {e}")
+        # Release CDN (*.githubusercontent.com) may be down/slow — _gh_fetch
+        # retries on fresh connections and tries configured mirrors; on failure
+        # install_rustscan() continues to cargo (crates.io).
+        if not _gh_fetch(url, outer_zip, timeout=180):
+            error("Download failed from all sources")
             return False
 
         unwrap_dir = os.path.join(td, "unwrap")
@@ -1076,7 +1123,8 @@ def install_vulners_nse():
 
     info(f"Downloading vulners.nse → {target}")
     try:
-        urllib.request.urlretrieve(_VULNERS_NSE_URL, target)
+        if not _gh_fetch(_VULNERS_NSE_URL, target):
+            raise RuntimeError("all sources failed (raw, jsDelivr, GitHub API)")
     except Exception as exc:
         warn(f"vulners.nse download failed: {exc}")
         return
@@ -1249,6 +1297,7 @@ def _check_prereqs():
 # Main
 # ---------------------------------------------------------------------------
 def main():
+    _gh_preflight()
     parser = argparse.ArgumentParser(description="Scattershot3 installer")
     parser.add_argument("--skip-apt",    "--skip-system", dest="skip_system", action="store_true")
     parser.add_argument("--skip-pip",    action="store_true")
