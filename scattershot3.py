@@ -1,5 +1,6 @@
-#!/usr/bin/env python3
-"""
+#!/bin/sh
+# -*- mode: python -*-
+""""exec /opt/pr0t31n/shared/pr0t31n-run "$0" "$@" #
 scattershot3.py — Network Reconnaissance Tool
 
 Performs host discovery, port scanning, web-service probing, banner
