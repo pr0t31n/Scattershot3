@@ -330,7 +330,7 @@ ZYPPER_PACKAGES = [
 ]
 BREW_PACKAGES = [
     "nmap", "sslscan", "hydra", "sqlmap",
-    "snmp", "git", "ipmitool", "samba",
+    "net-snmp", "git", "ipmitool", "samba",
     "ssh-audit", "ike-scan", "exploitdb",
     "testssl",
     "rustscan",
