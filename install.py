@@ -337,7 +337,9 @@ BREW_PACKAGES = [
     "go",
 ]
 BREW_CASK_PACKAGES = [
-    "chromedriver",
+    # The 'chromedriver' cask was disabled on macOS (Gatekeeper). selenium>=4.11
+    # (Selenium Manager) auto-downloads a matched chromedriver + Chrome-for-Testing
+    # at runtime, so no cask is needed here.
 ]
 
 _MSF_PATHS = [
