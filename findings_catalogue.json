@@ -1,5 +1,5 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "tool": "scattershot3",
   "generated": "(complete: upgraded existing + scaffolded missing)",
   "total": 290,
@@ -7,7 +7,7 @@
   "newly_scaffolded": 68,
   "findings": [
     {
-      "id": "SS3-001",
+      "id": "SS-001",
       "title": "Discovery: Live Host Discovered",
       "aliases": [],
       "source_tools": [
@@ -60,7 +60,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-002",
+      "id": "SS-002",
       "title": "Discovery: Open Port Discovered",
       "aliases": [],
       "source_tools": [
@@ -117,7 +117,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-003",
+      "id": "SS-003",
       "title": "Insecure Protocol Detected: TLS 1.0 Enabled",
       "aliases": [],
       "source_tools": [
@@ -178,7 +178,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-004",
+      "id": "SS-004",
       "title": "Insecure Protocol Detected: TLS 1.1 Enabled",
       "aliases": [],
       "source_tools": [
@@ -237,7 +237,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-005",
+      "id": "SS-005",
       "title": "Insecure Protocol Detected: SSLv2 Enabled",
       "aliases": [],
       "source_tools": [
@@ -298,7 +298,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-006",
+      "id": "SS-006",
       "title": "Insecure Protocol Detected: SSLv3 Enabled",
       "aliases": [],
       "source_tools": [
@@ -360,7 +360,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-007",
+      "id": "SS-007",
       "title": "SSL/TLS Ciphers: Weak Cipher Suite Enabled",
       "aliases": [
         "EXPORT Cipher Supported",
@@ -396,7 +396,7 @@
         38176
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01"
       ],
@@ -473,7 +473,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS3-008",
+      "id": "SS-008",
       "title": "SSL/TLS Certificate: Self-Signed TLS Certificate",
       "aliases": [],
       "source_tools": [
@@ -532,7 +532,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-009",
+      "id": "SS-009",
       "title": "SSL/TLS Certificate: Expired TLS Certificate",
       "aliases": [],
       "source_tools": [
@@ -589,7 +589,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-010",
+      "id": "SS-010",
       "title": "SSL/TLS Vulnerability: TLS Heartbleed Vulnerability",
       "aliases": [],
       "source_tools": [
@@ -653,7 +653,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS3-011",
+      "id": "SS-011",
       "title": "SMB Vulnerability: SMB Signing Not Required",
       "aliases": [
         "NTLM Relay via Unsigned SMB",
@@ -758,7 +758,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-012",
+      "id": "SS-012",
       "title": "SMB Vulnerability: SMB Share Accessible (No Authentication)",
       "aliases": [],
       "source_tools": [
@@ -822,7 +822,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-013",
+      "id": "SS-013",
       "title": "SMB Vulnerability: SMB Share Accessible (Authenticated)",
       "aliases": [],
       "source_tools": [
@@ -883,7 +883,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-014",
+      "id": "SS-014",
       "title": "Credential Capture: LLMNR/NBT-NS Response Captured (Responder)",
       "aliases": [
         "LLMNR/NBT-NS Response Captured (Responder)",
@@ -1000,7 +1000,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS3-015",
+      "id": "SS-015",
       "title": "Credential Capture: NTLMv1 Hash Captured",
       "aliases": [
         "LLMNR/NBT-NS Response Captured (Responder)",
@@ -1117,7 +1117,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS3-016",
+      "id": "SS-016",
       "title": "Credential Capture: NTLMv2 Hash Captured",
       "aliases": [],
       "source_tools": [
@@ -1178,7 +1178,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS3-017",
+      "id": "SS-017",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [],
       "source_tools": [
@@ -1245,7 +1245,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-018",
+      "id": "SS-018",
       "title": "Authentication: Working Credentials Found via Brute Force",
       "aliases": [
         "Default Credentials Accepted on API Login Endpoint",
@@ -1266,7 +1266,7 @@
       "nessus_plugin_ids": [],
       "qualys_qids": [],
       "owasp_web": "OWASP-A07:2021",
-      "owasp_api": "API2:2023 \u2013 Broken Authentication",
+      "owasp_api": "API2:2023 – Broken Authentication",
       "nist_csf2": [
         "PR.AA-01",
         "DE.CM-01"
@@ -1358,7 +1358,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-019",
+      "id": "SS-019",
       "title": "FTP: FTP Anonymous Login Enabled",
       "aliases": [],
       "source_tools": [
@@ -1419,7 +1419,7 @@
       "category": "FTP"
     },
     {
-      "id": "SS3-020",
+      "id": "SS-020",
       "title": "Known Vulnerability: Known CVE Vulnerability Detected",
       "aliases": [],
       "source_tools": [
@@ -1474,7 +1474,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-021",
+      "id": "SS-021",
       "title": "Admin Endpoint Exposed",
       "aliases": [],
       "source_tools": [
@@ -1531,7 +1531,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS3-022",
+      "id": "SS-022",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [],
       "source_tools": [
@@ -1595,7 +1595,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-023",
+      "id": "SS-023",
       "title": "Web Misconfiguration: Misconfiguration Detected",
       "aliases": [],
       "source_tools": [
@@ -1652,7 +1652,7 @@
       "category": "Web Misconfiguration"
     },
     {
-      "id": "SS3-024",
+      "id": "SS-024",
       "title": "Missing Security Header: HTTP Security Header Missing",
       "aliases": [],
       "source_tools": [
@@ -1711,7 +1711,7 @@
       "category": "Missing Security Header"
     },
     {
-      "id": "SS3-025",
+      "id": "SS-025",
       "title": "Information Disclosure: Web Server",
       "aliases": [
         "Software Version Detected",
@@ -1742,7 +1742,7 @@
         86002
       ],
       "owasp_web": "OWASP-A05:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.PS-01",
         "DE.CM-01"
@@ -1811,7 +1811,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-026",
+      "id": "SS-026",
       "title": "Information Disclosure: Directory Listing Enabled",
       "aliases": [],
       "source_tools": [
@@ -1869,7 +1869,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-027",
+      "id": "SS-027",
       "title": "Injection: SQL Injection Vulnerability",
       "aliases": [],
       "source_tools": [
@@ -1932,7 +1932,7 @@
       "category": "Injection"
     },
     {
-      "id": "SS3-028",
+      "id": "SS-028",
       "title": "Injection: Cross-Site Scripting (XSS) Vulnerability",
       "aliases": [],
       "source_tools": [
@@ -1992,7 +1992,7 @@
       "category": "Injection"
     },
     {
-      "id": "SS3-029",
+      "id": "SS-029",
       "title": "SNMP: SNMP Community String Exposed",
       "aliases": [],
       "source_tools": [
@@ -2057,7 +2057,7 @@
       "category": "SNMP"
     },
     {
-      "id": "SS3-030",
+      "id": "SS-030",
       "title": "LDAP: LDAP Anonymous Bind Permitted",
       "aliases": [
         "LDAP Domain Users Enumerated",
@@ -2163,7 +2163,7 @@
       "category": "LDAP"
     },
     {
-      "id": "SS3-031",
+      "id": "SS-031",
       "title": "Discovery: Active Directory Domain Controller Identified",
       "aliases": [],
       "source_tools": [
@@ -2214,7 +2214,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-032",
+      "id": "SS-032",
       "title": "Active Directory: Kerberoastable Service Account Identified",
       "aliases": [
         "Kerberoast Attack Surface",
@@ -2312,7 +2312,7 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-033",
+      "id": "SS-033",
       "title": "Active Directory: AS-REP Roastable Account Identified",
       "aliases": [
         "AS-REP Roastable Account Identified",
@@ -2404,7 +2404,7 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-034",
+      "id": "SS-034",
       "title": "Active Directory: BloodHound: Attack Path to Domain Admin Found",
       "aliases": [
         "BloodHound AD Graph Data Collected",
@@ -2516,7 +2516,7 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-035",
+      "id": "SS-035",
       "title": "Unauthenticated Access: NFS: Export Accessible",
       "aliases": [
         "NFS Export Accessible Without Authentication",
@@ -2582,7 +2582,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-036",
+      "id": "SS-036",
       "title": "RDP: RDP Exposed to Network",
       "aliases": [],
       "source_tools": [
@@ -2648,7 +2648,7 @@
       "category": "RDP"
     },
     {
-      "id": "SS3-037",
+      "id": "SS-037",
       "title": "Insecure Protocol Detected: Telnet Service Exposed",
       "aliases": [],
       "source_tools": [
@@ -2709,7 +2709,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-038",
+      "id": "SS-038",
       "title": "FTP: FTP Cleartext Credentials",
       "aliases": [],
       "source_tools": [
@@ -2770,7 +2770,7 @@
       "category": "FTP"
     },
     {
-      "id": "SS3-039",
+      "id": "SS-039",
       "title": "Authentication Bypass: VNC Accessible Without Authentication",
       "aliases": [],
       "source_tools": [
@@ -2832,7 +2832,7 @@
       "category": "Authentication Bypass"
     },
     {
-      "id": "SS3-040",
+      "id": "SS-040",
       "title": "Web Vulnerability: WordPress Vulnerability Detected",
       "aliases": [
         "WordPress Plugin Vulnerability",
@@ -2947,7 +2947,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS3-041",
+      "id": "SS-041",
       "title": "Information Disclosure: Sensitive Path Discovered",
       "aliases": [
         "Robots.txt Reveals Sensitive Paths",
@@ -3037,10 +3037,10 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-042",
+      "id": "SS-042",
       "title": "Authentication Bypass: IPMI Authentication Bypass",
       "aliases": [
-        "IPMI 2.0 Cipher Suite 0 \u2014 Authentication Bypass and Hash Capture",
+        "IPMI 2.0 Cipher Suite 0 — Authentication Bypass and Hash Capture",
         "IPMI Cipher Suite 0 Auth Bypass Confirmed",
         "IPMI Authentication Bypass"
       ],
@@ -3158,7 +3158,7 @@
       "category": "Authentication Bypass"
     },
     {
-      "id": "SS3-043",
+      "id": "SS-043",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [],
       "source_tools": [
@@ -3224,7 +3224,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-044",
+      "id": "SS-044",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "SQL Server Default Credentials",
@@ -3339,7 +3339,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-045",
+      "id": "SS-045",
       "title": "Known Vulnerability: Public Exploit Available for Detected Version",
       "aliases": [
         "Sploitus: Public Exploit Available for Detected Version",
@@ -3435,7 +3435,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-046",
+      "id": "SS-046",
       "title": "Known Vulnerability: Metasploit Module Available for Detected Vulnerability",
       "aliases": [
         "Sploitus: Public Exploit Available for Detected Version",
@@ -3533,8 +3533,8 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-047",
-      "title": "SMB Vulnerability: EternalBlue (MS17-010) \u2014 Host Confirmed Vulnerable",
+      "id": "SS-047",
+      "title": "SMB Vulnerability: EternalBlue (MS17-010) — Host Confirmed Vulnerable",
       "aliases": [],
       "source_tools": [
         "scattershot3"
@@ -3610,8 +3610,8 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-048",
-      "title": "SMB Vulnerability: EternalBlue (MS17-010) \u2014 Likely Vulnerable (SMBv1 + Unpatched)",
+      "id": "SS-048",
+      "title": "SMB Vulnerability: EternalBlue (MS17-010) — Likely Vulnerable (SMBv1 + Unpatched)",
       "aliases": [],
       "source_tools": [
         "scattershot3"
@@ -3680,7 +3680,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-049",
+      "id": "SS-049",
       "title": "SMB Vulnerability: SMBv1 Protocol Enabled (EternalBlue Risk)",
       "aliases": [
         "SMBv1 Protocol in Use",
@@ -3793,10 +3793,10 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-050",
-      "title": "Authentication Bypass: IPMI 2.0 Cipher Suite 0 \u2014 Authentication Bypass and Hash Capture",
+      "id": "SS-050",
+      "title": "Authentication Bypass: IPMI 2.0 Cipher Suite 0 — Authentication Bypass and Hash Capture",
       "aliases": [
-        "IPMI 2.0 Cipher Suite 0 \u2014 Authentication Bypass and Hash Capture",
+        "IPMI 2.0 Cipher Suite 0 — Authentication Bypass and Hash Capture",
         "IPMI Cipher Suite 0 Auth Bypass Confirmed",
         "IPMI Authentication Bypass"
       ],
@@ -3917,7 +3917,7 @@
       "category": "Authentication Bypass"
     },
     {
-      "id": "SS3-051",
+      "id": "SS-051",
       "title": "SSH Vulnerability: SSHv1 Protocol Supported",
       "aliases": [
         "SSH Vulnerability: SSHv1 Protocol Supported",
@@ -4021,7 +4021,7 @@
       "category": "SSH Vulnerability"
     },
     {
-      "id": "SS3-052",
+      "id": "SS-052",
       "title": "SSH Vulnerability: 'none' Authentication Accepted (libSSH Bypass CVE-2018-10933)",
       "aliases": [
         "SSH None Authentication Accepted",
@@ -4098,7 +4098,7 @@
         "auxiliary/scanner/ssh/libssh_auth_bypass"
       ],
       "kev": false,
-      "remediation_brief": "Upgrade libSSH to version 0.7.6 or 0.8.4 or later. For systems using OpenSSH this vulnerability does not apply \u2014 verify the SSH daemon in use. Apply vendor-supplied security patches immediately.",
+      "remediation_brief": "Upgrade libSSH to version 0.7.6 or 0.8.4 or later. For systems using OpenSSH this vulnerability does not apply — verify the SSH daemon in use. Apply vendor-supplied security patches immediately.",
       "remediation_component": "Server",
       "remediation_category": "Patch Management",
       "remediation_effort": "Low",
@@ -4111,7 +4111,7 @@
       "impact": "An attacker could exploit this to gain full system compromise, execute arbitrary code, or obtain complete unauthorized access to sensitive data and systems. Unpatched software contains known vulnerabilities with potentially available exploit code.",
       "_x_severity": "CRITICAL",
       "_x_category": "SSH",
-      "_x_remediation": "Upgrade libSSH to version 0.7.6 or 0.8.4 or later. For systems using OpenSSH this vulnerability does not apply \u2014 verify the SSH daemon in use. Apply vendor-supplied security patches immediately.",
+      "_x_remediation": "Upgrade libSSH to version 0.7.6 or 0.8.4 or later. For systems using OpenSSH this vulnerability does not apply — verify the SSH daemon in use. Apply vendor-supplied security patches immediately.",
       "_x_references": [
         "CVE-2018-10933",
         "CWE-287",
@@ -4133,7 +4133,7 @@
       "category": "SSH Vulnerability"
     },
     {
-      "id": "SS3-053",
+      "id": "SS-053",
       "title": "SSH Vulnerability: Weak/Deprecated Cryptographic Algorithms",
       "aliases": [
         "SSH Weak Cipher Suite",
@@ -4236,10 +4236,10 @@
       "category": "SSH Vulnerability"
     },
     {
-      "id": "SS3-054",
+      "id": "SS-054",
       "title": "RDP: RDP Without NLA (BlueKeep) (MS12-020)",
       "aliases": [
-        "RDP Without NLA (Network Level Authentication) \u2014 BlueKeep Exposure",
+        "RDP Without NLA (Network Level Authentication) — BlueKeep Exposure",
         "MS12-020 RDP Vulnerability Detected",
         "RDP Weak or No Encryption Configured"
       ],
@@ -4357,10 +4357,10 @@
       "category": "RDP"
     },
     {
-      "id": "SS3-055",
+      "id": "SS-055",
       "title": "RDP: RDP Weak or No Encryption Configured",
       "aliases": [
-        "RDP Without NLA (Network Level Authentication) \u2014 BlueKeep Exposure",
+        "RDP Without NLA (Network Level Authentication) — BlueKeep Exposure",
         "MS12-020 RDP Vulnerability Detected",
         "RDP Weak or No Encryption Configured"
       ],
@@ -4471,10 +4471,10 @@
       "category": "RDP"
     },
     {
-      "id": "SS3-056",
+      "id": "SS-056",
       "title": "RDP: RDP Without NLA (BlueKeep) (MS12-020)",
       "aliases": [
-        "RDP Without NLA (Network Level Authentication) \u2014 BlueKeep Exposure",
+        "RDP Without NLA (Network Level Authentication) — BlueKeep Exposure",
         "MS12-020 RDP Vulnerability Detected",
         "RDP Weak or No Encryption Configured"
       ],
@@ -4588,14 +4588,14 @@
       "category": "RDP"
     },
     {
-      "id": "SS3-057",
-      "title": "Enumeration: NFS Export Points Enumerated \u2014 Potentially Unauthenticated Access",
+      "id": "SS-057",
+      "title": "Enumeration: NFS Export Points Enumerated — Potentially Unauthenticated Access",
       "aliases": [
         "NFS Share Exposed",
         "NFS World-Readable Export",
         "NFS Insecure Export Options",
         "NFS Directory Listing Accessible",
-        "NFS Export Points Enumerated \u2014 Potentially Unauthenticated Access",
+        "NFS Export Points Enumerated — Potentially Unauthenticated Access",
         "NFS Enumeration"
       ],
       "source_tools": [
@@ -4709,14 +4709,14 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-058",
+      "id": "SS-058",
       "title": "Unauthenticated Access: NFS Directory Listing Accessible",
       "aliases": [
         "NFS Share Exposed",
         "NFS World-Readable Export",
         "NFS Insecure Export Options",
         "NFS Directory Listing Accessible",
-        "NFS Export Points Enumerated \u2014 Potentially Unauthenticated Access",
+        "NFS Export Points Enumerated — Potentially Unauthenticated Access",
         "NFS Enumeration"
       ],
       "source_tools": [
@@ -4830,7 +4830,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-059",
+      "id": "SS-059",
       "title": "Network Misconfiguration: SMTP Open Mail Relay Detected",
       "aliases": [
         "SMTP Open Mail Relay Detected",
@@ -4935,7 +4935,7 @@
       "category": "Network Misconfiguration"
     },
     {
-      "id": "SS3-060",
+      "id": "SS-060",
       "title": "Enumeration: SMTP User Enumeration Possible via VRFY",
       "aliases": [
         "SMTP User Enumeration Possible via VRFY",
@@ -5030,7 +5030,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-061",
+      "id": "SS-061",
       "title": "Enumeration: SIP Extension / User Enumeration",
       "aliases": [
         "SIP User Enumeration",
@@ -5127,7 +5127,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-062",
+      "id": "SS-062",
       "title": "Web Misconfiguration: WebDAV Enabled",
       "aliases": [
         "WebDAV Enabled",
@@ -5234,7 +5234,7 @@
       "category": "Web Misconfiguration"
     },
     {
-      "id": "SS3-063",
+      "id": "SS-063",
       "title": "Network Misconfiguration: JetDirect / PJL Printer Accessible",
       "aliases": [
         "JetDirect / PJL Printer Accessible",
@@ -5339,7 +5339,7 @@
       "category": "Network Misconfiguration"
     },
     {
-      "id": "SS3-064",
+      "id": "SS-064",
       "title": "Unauthenticated Access: Redis Unauthenticated Access",
       "aliases": [
         "Redis Authentication Disabled",
@@ -5367,7 +5367,7 @@
         370038
       ],
       "owasp_web": "OWASP-A07:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.AC-01",
         "PR.AC-04"
@@ -5451,10 +5451,10 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-065",
-      "title": "Unauthenticated Access: MySQL Unauthenticated Access \u2014 Root with No Password",
+      "id": "SS-065",
+      "title": "Unauthenticated Access: MySQL Unauthenticated Access — Root with No Password",
       "aliases": [
-        "MySQL Unauthenticated Access \u2014 Root with No Password",
+        "MySQL Unauthenticated Access — Root with No Password",
         "MySQL Root No Password",
         "MySQL Unauthenticated Access"
       ],
@@ -5561,7 +5561,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-066",
+      "id": "SS-066",
       "title": "Database: MySQL CVE-2012-2122 Authentication Bypass Risk",
       "aliases": [
         "MySQL Authentication Bypass",
@@ -5672,7 +5672,7 @@
       "category": "Database"
     },
     {
-      "id": "SS3-067",
+      "id": "SS-067",
       "title": "Admin Endpoint Exposed",
       "aliases": [
         "ESXi Host Accessible",
@@ -5798,7 +5798,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS3-068",
+      "id": "SS-068",
       "title": "RPC: RPC Null Session Permitted",
       "aliases": [
         "RPC Null Session Permitted",
@@ -5910,7 +5910,7 @@
       "category": "RPC"
     },
     {
-      "id": "SS3-069",
+      "id": "SS-069",
       "title": "SMB Vulnerability: SMB Null Session Permitted",
       "aliases": [
         "RPC Null Session Permitted",
@@ -5999,7 +5999,7 @@
         "CWE-284",
         "CWE-200"
       ],
-      "description": "The SMB server permits null session connections \u2014 unauthenticated connections using an empty username and password. Via a null session, an attacker can enumerate share names, user accounts, group memberships, local policies, and domain SID information using tools such as enum4linux, rpcclient, or CrackMapExec. This information provides the reconnaissance foundation for subsequent targeted attacks including password spraying, credential brute-force, and Kerberoasting.",
+      "description": "The SMB server permits null session connections — unauthenticated connections using an empty username and password. Via a null session, an attacker can enumerate share names, user accounts, group memberships, local policies, and domain SID information using tools such as enum4linux, rpcclient, or CrackMapExec. This information provides the reconnaissance foundation for subsequent targeted attacks including password spraying, credential brute-force, and Kerberoasting.",
       "impact": "An attacker could leverage this to gain significant unauthorized access, escalate privileges, or exfiltrate sensitive data from affected systems.",
       "_x_severity": "HIGH",
       "_x_category": "SMB",
@@ -6024,7 +6024,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-070",
+      "id": "SS-070",
       "title": "SMB Vulnerability: SMB Administrative Access via Credentials",
       "aliases": [
         "SMB Share Identified with WRITE Permissions",
@@ -6047,7 +6047,7 @@
       ],
       "qualys_qids": [],
       "owasp_web": "OWASP-A07:2021",
-      "owasp_api": "API1:2023 \u2013 Broken Object Level Authorization",
+      "owasp_api": "API1:2023 – Broken Object Level Authorization",
       "nist_csf2": [
         "PR.AA-02",
         "PR.AA-05"
@@ -6134,7 +6134,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-071",
+      "id": "SS-071",
       "title": "SMB Vulnerability: SMB Share Identified with WRITE Permissions",
       "aliases": [
         "SMB Share Identified with WRITE Permissions",
@@ -6157,7 +6157,7 @@
       ],
       "qualys_qids": [],
       "owasp_web": "OWASP-A01:2021",
-      "owasp_api": "API1:2023 \u2013 Broken Object Level Authorization",
+      "owasp_api": "API1:2023 – Broken Object Level Authorization",
       "nist_csf2": [
         "PR.AA-02",
         "PR.AA-05"
@@ -6243,7 +6243,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-072",
+      "id": "SS-072",
       "title": "SMB Vulnerability: SMB Share-Level Authentication (No User-Level Auth)",
       "aliases": [
         "RPC Null Session Permitted",
@@ -6354,7 +6354,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-073",
+      "id": "SS-073",
       "title": "Active Directory: BloodHound AD Graph Data Collected",
       "aliases": [
         "BloodHound AD Graph Data Collected",
@@ -6466,7 +6466,7 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-074",
+      "id": "SS-074",
       "title": "Enumeration: LDAP Domain Users Enumerated",
       "aliases": [
         "LDAP Domain Users Enumerated",
@@ -6573,7 +6573,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-075",
+      "id": "SS-075",
       "title": "Enumeration: Valid Kerberos Usernames Enumerated",
       "aliases": [
         "LDAP Domain Users Enumerated",
@@ -6679,7 +6679,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-076",
+      "id": "SS-076",
       "title": "Authentication: Domain Accounts with Password Not Required",
       "aliases": [
         "PASSWD_NOTREQD Flag Set",
@@ -6776,7 +6776,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-077",
+      "id": "SS-077",
       "title": "Active Directory: Privileged Domain Accounts Identified",
       "aliases": [
         "SMB Share Identified with WRITE Permissions",
@@ -6797,7 +6797,7 @@
       "nessus_plugin_ids": [],
       "qualys_qids": [],
       "owasp_web": "OWASP-A01:2021",
-      "owasp_api": "API1:2023 \u2013 Broken Object Level Authorization",
+      "owasp_api": "API1:2023 – Broken Object Level Authorization",
       "nist_csf2": [
         "PR.AA-02",
         "PR.AA-05"
@@ -6883,7 +6883,7 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-078",
+      "id": "SS-078",
       "title": "Web Vulnerability: WordPress Core Vulnerability",
       "aliases": [
         "WordPress Plugin Vulnerability",
@@ -6996,7 +6996,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS3-079",
+      "id": "SS-079",
       "title": "Web Vulnerability: WordPress Plugin Vulnerability",
       "aliases": [
         "WordPress Plugin Vulnerability",
@@ -7111,7 +7111,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS3-080",
+      "id": "SS-080",
       "title": "Web Vulnerability: WordPress Theme Vulnerability",
       "aliases": [
         "WordPress Plugin Vulnerability",
@@ -7224,7 +7224,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS3-081",
+      "id": "SS-081",
       "title": "Enumeration: WordPress User Enumeration",
       "aliases": [
         "WordPress Plugin Vulnerability",
@@ -7339,7 +7339,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-082",
+      "id": "SS-082",
       "title": "Discovery: Login Page",
       "aliases": [
         "Login Page Detected",
@@ -7452,7 +7452,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-083",
+      "id": "SS-083",
       "title": "Discovery: Web Page",
       "aliases": [
         "Default Page Detected",
@@ -7565,7 +7565,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-084",
+      "id": "SS-084",
       "title": "Discovery: Default Webpage Detected",
       "aliases": [
         "Default Page Detected",
@@ -7653,7 +7653,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-085",
+      "id": "SS-085",
       "title": "Discovery: Application Identified at Login Page",
       "aliases": [
         "Default Page Detected",
@@ -7737,7 +7737,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-086",
+      "id": "SS-086",
       "title": "Discovery: Authentication Method Identified",
       "aliases": [
         "Default Page Detected",
@@ -7850,7 +7850,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-087",
+      "id": "SS-087",
       "title": "Authentication: Working Credentials Found via Brute Force",
       "aliases": [
         "Default Credentials Accepted on API Login Endpoint",
@@ -7871,7 +7871,7 @@
       "nessus_plugin_ids": [],
       "qualys_qids": [],
       "owasp_web": "OWASP-A07:2021",
-      "owasp_api": "API2:2023 \u2013 Broken Authentication",
+      "owasp_api": "API2:2023 – Broken Authentication",
       "nist_csf2": [
         "PR.AA-01",
         "DE.CM-01"
@@ -7961,7 +7961,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-088",
+      "id": "SS-088",
       "title": "Known Vulnerability: Public Exploit Available",
       "aliases": [
         "Sploitus: Public Exploit Available for Detected Version",
@@ -8059,7 +8059,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-089",
+      "id": "SS-089",
       "title": "Known Vulnerability: Metasploit Module Available",
       "aliases": [
         "Sploitus: Public Exploit Available for Detected Version",
@@ -8157,7 +8157,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-090",
+      "id": "SS-090",
       "title": "Insecure Protocol Detected: HTTP",
       "aliases": [
         "Plaintext Credential Captured",
@@ -8192,7 +8192,7 @@
         38177
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01",
         "PR.DS-02"
@@ -8271,7 +8271,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-091",
+      "id": "SS-091",
       "title": "Deprecated Protocol Enabled",
       "aliases": [
         "Plaintext Credential Captured",
@@ -8306,7 +8306,7 @@
         38177
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01",
         "PR.DS-02"
@@ -8385,7 +8385,7 @@
       "category": "Deprecated Protocol"
     },
     {
-      "id": "SS3-092",
+      "id": "SS-092",
       "title": "Information Disclosure: Plaintext Credentials in Web Content",
       "aliases": [
         "Plaintext Credential Captured",
@@ -8420,7 +8420,7 @@
         38177
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01",
         "PR.DS-02"
@@ -8501,7 +8501,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-093",
+      "id": "SS-093",
       "title": "SSL/TLS Vulnerability: BEAST",
       "aliases": [
         "Weak SSL/TLS",
@@ -8542,7 +8542,7 @@
         38172
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01",
         "PR.DS-02"
@@ -8618,7 +8618,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS3-094",
+      "id": "SS-094",
       "title": "SSL/TLS Vulnerability: LUCKY13",
       "aliases": [
         "Weak SSL/TLS",
@@ -8659,7 +8659,7 @@
         38172
       ],
       "owasp_web": "OWASP-A02:2021",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.DS-01",
         "PR.DS-02"
@@ -8735,7 +8735,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS3-095",
+      "id": "SS-095",
       "title": "SSL/TLS Vulnerability: SWEET32",
       "aliases": [
         "SWEET32 Attack Surface",
@@ -8828,7 +8828,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS3-096",
+      "id": "SS-096",
       "title": "SSL/TLS Certificate: Chain Incomplete",
       "aliases": [
         "SSL/TLS Certificate: Chain Incomplete",
@@ -8929,7 +8929,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-097",
+      "id": "SS-097",
       "title": "SSL/TLS Certificate: Long Duration",
       "aliases": [
         "SSL/TLS Certificate: Chain Incomplete",
@@ -9028,7 +9028,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-098",
+      "id": "SS-098",
       "title": "SSL/TLS Certificate: Missing SAN",
       "aliases": [
         "SSL/TLS Certificate: Chain Incomplete",
@@ -9129,7 +9129,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-099",
+      "id": "SS-099",
       "title": "SSL/TLS Certificate: Serial Number Entropy",
       "aliases": [
         "SSL Certificate Issuer",
@@ -9209,7 +9209,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-100",
+      "id": "SS-100",
       "title": "SSL/TLS Certificate: Weak Encryption Method",
       "aliases": [
         "SSL/TLS Certificate: Chain Incomplete",
@@ -9311,7 +9311,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS3-101",
+      "id": "SS-101",
       "title": "SSL/TLS Session: Long Duration",
       "aliases": [
         "Weak Cipher Identified",
@@ -9417,7 +9417,7 @@
       "category": "SSL/TLS Session"
     },
     {
-      "id": "SS3-102",
+      "id": "SS-102",
       "title": "SSL/TLS Cipher: No Cipher Order Configured",
       "aliases": [
         "Weak Cipher Identified",
@@ -9526,7 +9526,7 @@
       "category": "SSL/TLS Cipher"
     },
     {
-      "id": "SS3-103",
+      "id": "SS-103",
       "title": "SSL/TLS Ciphers: Obsolete Ciphers",
       "aliases": [
         "Weak Cipher Identified",
@@ -9638,7 +9638,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS3-104",
+      "id": "SS-104",
       "title": "SSL/TLS Vulnerability: Heartbleed (CVE-2014-0160)",
       "aliases": [],
       "source_tools": [
@@ -9668,7 +9668,7 @@
       "searchsploit_terms": [],
       "metasploit_modules": [],
       "kev": false,
-      "remediation_brief": "Upgrade OpenSSL to version 1.0.1g or later (or 1.0.2 branch). Revoke and replace the server's TLS certificate and private key immediately \u2014 the private key must be assumed compromised. Invalidate all active user sessions. Reissue any client certificates if a client PKI is in use.",
+      "remediation_brief": "Upgrade OpenSSL to version 1.0.1g or later (or 1.0.2 branch). Revoke and replace the server's TLS certificate and private key immediately — the private key must be assumed compromised. Invalidate all active user sessions. Reissue any client certificates if a client PKI is in use.",
       "remediation_component": "",
       "remediation_category": "Cryptography",
       "remediation_effort": "",
@@ -9677,11 +9677,11 @@
         "CWE-125",
         "CWE-126"
       ],
-      "description": "The target server is confirmed vulnerable to Heartbleed (CVE-2014-0160). The OpenSSL heartbeat extension does not properly validate the length field in TLS heartbeat requests, allowing an unauthenticated attacker to read up to 64 KB of server process memory per request. Repeated exploitation can expose TLS private keys, session tokens, plaintext credentials, and other sensitive in-memory data without leaving log entries. This vulnerability is distinct from SS3-010 (which covers testssl detection) \u2014 this entry is raised when the Scattershot3 Heartbleed probe module independently confirms the vulnerability.",
+      "description": "The target server is confirmed vulnerable to Heartbleed (CVE-2014-0160). The OpenSSL heartbeat extension does not properly validate the length field in TLS heartbeat requests, allowing an unauthenticated attacker to read up to 64 KB of server process memory per request. Repeated exploitation can expose TLS private keys, session tokens, plaintext credentials, and other sensitive in-memory data without leaving log entries. This vulnerability is distinct from SS-010 (which covers testssl detection) — this entry is raised when the Scattershot3 Heartbleed probe module independently confirms the vulnerability.",
       "impact": "Heartbleed (CVE-2014-0160) is a critical memory disclosure vulnerability in OpenSSL that allows an attacker to read up to 64KB of server memory per request without authentication or logging. Leaked memory routinely contains private keys, session tokens, and user credentials, enabling complete compromise of the affected server.",
       "_x_severity": "CRITICAL",
       "_x_category": "SSL/TLS",
-      "_x_remediation": "Upgrade OpenSSL to version 1.0.1g or later (or 1.0.2 branch). Revoke and replace the server's TLS certificate and private key immediately \u2014 the private key must be assumed compromised. Invalidate all active user sessions. Reissue any client certificates if a client PKI is in use.",
+      "_x_remediation": "Upgrade OpenSSL to version 1.0.1g or later (or 1.0.2 branch). Revoke and replace the server's TLS certificate and private key immediately — the private key must be assumed compromised. Invalidate all active user sessions. Reissue any client certificates if a client PKI is in use.",
       "_x_references": [
         "CVE-2014-0160",
         "CWE-125",
@@ -9705,7 +9705,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS3-105",
+      "id": "SS-105",
       "title": "OS Version Detected",
       "aliases": [
         "Software Version Detected",
@@ -9736,7 +9736,7 @@
         86002
       ],
       "owasp_web": "N/A",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.PS-01",
         "DE.CM-01"
@@ -9805,7 +9805,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-106",
+      "id": "SS-106",
       "title": "EOL Software: OS End-of-Life",
       "aliases": [
         "OS End-of-Life",
@@ -9910,7 +9910,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS3-107",
+      "id": "SS-107",
       "title": "EOL Software: OS End-of-Life (Extended Support)",
       "aliases": [
         "OS End-of-Life",
@@ -9994,7 +9994,7 @@
         "CWE-1329",
         "OWASP-A06:2021"
       ],
-      "description": "The operating system is within its Extended Support (or Extended Security Updates) period, meaning the vendor continues to provide security patches but only under a paid extended support programme or with limited scope. Standard feature updates and non-security bug fixes may no longer be available. Extended support is a transitional state \u2014 the OS will reach full EOL at the extended support end date, and migrations to supported platforms should be planned urgently.",
+      "description": "The operating system is within its Extended Support (or Extended Security Updates) period, meaning the vendor continues to provide security patches but only under a paid extended support programme or with limited scope. Standard feature updates and non-security bug fixes may no longer be available. Extended support is a transitional state — the OS will reach full EOL at the extended support end date, and migrations to supported platforms should be planned urgently.",
       "impact": "An attacker could leverage this to gain significant unauthorized access, escalate privileges, or exfiltrate sensitive data from affected systems. Unpatched software contains known vulnerabilities with potentially available exploit code.",
       "_x_severity": "HIGH",
       "_x_category": "Patch Management",
@@ -10015,7 +10015,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS3-108",
+      "id": "SS-108",
       "title": "Software Version Detected: Software Version Detected",
       "aliases": [
         "Software Version Detected",
@@ -10046,7 +10046,7 @@
         86002
       ],
       "owasp_web": "N/A",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.PS-01",
         "DE.CM-01"
@@ -10116,7 +10116,7 @@
       "category": "Software Version Detected"
     },
     {
-      "id": "SS3-109",
+      "id": "SS-109",
       "title": "Known Vulnerability",
       "aliases": [
         "Nessus Critical Vulnerability",
@@ -10217,7 +10217,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS3-110",
+      "id": "SS-110",
       "title": "Known Vulnerability: Vulners CVE Match",
       "aliases": [
         "Nessus Critical Vulnerability",
@@ -10318,7 +10318,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-001",
+      "id": "SS-111",
       "title": "Known Vulnerability: Nuclei Finding",
       "aliases": [
         "Known Vulnerability: [Nuclei] {title}"
@@ -10360,7 +10360,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-002",
+      "id": "SS-112",
       "title": "Admin Endpoint Exposed",
       "aliases": [
         "Admin Endpoint Exposed: Apache Tomcat Manager"
@@ -10404,7 +10404,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS-003",
+      "id": "SS-113",
       "title": "Discovery: Default Webpage Detected",
       "aliases": [
         "Default Webpage Detected: {matched_server}"
@@ -10448,7 +10448,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-004",
+      "id": "SS-114",
       "title": "Deprecated Protocol Enabled",
       "aliases": [
         "Deprecated Protocol Enabled: {_norm_proto}"
@@ -10490,7 +10490,7 @@
       "category": "Deprecated Protocol"
     },
     {
-      "id": "SS-005",
+      "id": "SS-115",
       "title": "Deprecated Protocol Enabled",
       "aliases": [
         "Deprecated Protocol Enabled: {_TESTSSL_PROTO_IDS[_tsf_id]}"
@@ -10532,7 +10532,7 @@
       "category": "Deprecated Protocol"
     },
     {
-      "id": "SS-006",
+      "id": "SS-116",
       "title": "Deprecated Protocol Enabled",
       "aliases": [
         "Deprecated Protocol Enabled: {proto}"
@@ -10574,7 +10574,7 @@
       "category": "Deprecated Protocol"
     },
     {
-      "id": "SS-007",
+      "id": "SS-117",
       "title": "EOL Software (Extended Support)",
       "aliases": [
         "EOL Software: {software_name} {version} (Extended Support)"
@@ -10616,7 +10616,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS-008",
+      "id": "SS-118",
       "title": "EOL Software",
       "aliases": [
         "EOL Software: {software_name} {version}"
@@ -10658,7 +10658,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS-009",
+      "id": "SS-119",
       "title": "Insecure Protocol Detected",
       "aliases": [
         "Insecure Protocol Detected: {_insec_name}"
@@ -10700,10 +10700,10 @@
       "category": "Insecure Protocol"
     },
     {
-      "id": "SS-010",
+      "id": "SS-120",
       "title": "Authentication Bypass: IPMI Cipher Suite 0 Auth Bypass Confirmed",
       "aliases": [
-        "Authentication Bypass: IPMI Cipher Suite 0 Auth Bypass Confirmed \u2014 user={user}"
+        "Authentication Bypass: IPMI Cipher Suite 0 Auth Bypass Confirmed — user={user}"
       ],
       "source_tools": [
         "scattershot3"
@@ -10737,17 +10737,17 @@
       "remediation_category": "Cryptography",
       "remediation_effort": "",
       "validation_tools": [],
-      "description": "scattershot3 detected: IPMI Cipher Suite 0 Auth Bypass Confirmed \u2014 user=<value>. This finding indicates a security concern that requires review.",
+      "description": "scattershot3 detected: IPMI Cipher Suite 0 Auth Bypass Confirmed — user=<value>. This finding indicates a security concern that requires review.",
       "impact": "An attacker could leverage this to gain significant unauthorized access, escalate privileges, or exfiltrate sensitive data from affected systems. Weak cryptographic implementations may allow interception, decryption, or forgery of protected communications.",
       "_scaffold_from": "scattershot3.py:17519",
       "_template": true,
       "category": "Authentication Bypass"
     },
     {
-      "id": "SS-011",
+      "id": "SS-121",
       "title": "Known Vulnerability",
       "aliases": [
-        "Known Vulnerability: {software_name} {version} \u2014 {cve_desc}"
+        "Known Vulnerability: {software_name} {version} — {cve_desc}"
       ],
       "source_tools": [
         "scattershot3"
@@ -10779,17 +10779,17 @@
       "remediation_category": "Patch Management",
       "remediation_effort": "",
       "validation_tools": [],
-      "description": "scattershot3 detected: <value> <value> \u2014 <value>. This finding indicates a security concern that requires review.",
+      "description": "scattershot3 detected: <value> <value> — <value>. This finding indicates a security concern that requires review.",
       "impact": "An attacker could potentially exploit this weakness to gain partial access, disclose sensitive information, or degrade the security posture of the affected system.",
       "_scaffold_from": "scattershot3.py:10299",
       "_template": true,
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-012",
+      "id": "SS-122",
       "title": "SSH Vulnerability: libSSH Authentication Bypass (CVE-2018-10933)",
       "aliases": [
-        "SSH Vulnerability: libSSH Authentication Bypass (CVE-2018-10933) \u2014 v{ver}"
+        "SSH Vulnerability: libSSH Authentication Bypass (CVE-2018-10933) — v{ver}"
       ],
       "source_tools": [
         "scattershot3"
@@ -10823,14 +10823,14 @@
       "remediation_category": "Patch Management",
       "remediation_effort": "",
       "validation_tools": [],
-      "description": "scattershot3 detected: libSSH Authentication Bypass (CVE-2018-10933) \u2014 v<value>. This finding indicates a security concern that requires review.",
+      "description": "scattershot3 detected: libSSH Authentication Bypass (CVE-2018-10933) — v<value>. This finding indicates a security concern that requires review.",
       "impact": "An attacker could exploit this to gain full system compromise, execute arbitrary code, or obtain complete unauthorized access to sensitive data and systems.",
       "_scaffold_from": "scattershot3.py:15902",
       "_template": true,
       "category": "SSH Vulnerability"
     },
     {
-      "id": "SS-013",
+      "id": "SS-123",
       "title": "Known Vulnerability: Metasploit Module Available",
       "aliases": [
         "Known Vulnerability: Metasploit Module Available: {cve}"
@@ -10872,7 +10872,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-014",
+      "id": "SS-124",
       "title": "Missing Security Header",
       "aliases": [
         "Missing Security Header: {header_name}"
@@ -10914,7 +10914,7 @@
       "category": "Missing Security Header"
     },
     {
-      "id": "SS-015",
+      "id": "SS-125",
       "title": "Database: MySQL CVE-2012-2122 Authentication Bypass Risk",
       "aliases": [
         "Database: MySQL CVE-2012-2122 Authentication Bypass Risk (v{server_ver})"
@@ -10958,7 +10958,7 @@
       "category": "Database"
     },
     {
-      "id": "SS-016",
+      "id": "SS-126",
       "title": "Enumeration: NFS Export Enumerated",
       "aliases": [
         "Enumeration: NFS Export Enumerated: {_export_path}"
@@ -11003,7 +11003,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS-017",
+      "id": "SS-127",
       "title": "EOL Software: OS End-of-Life (Extended Support)",
       "aliases": [
         "EOL Software: OS End-of-Life (Extended Support): {label}"
@@ -11045,7 +11045,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS-018",
+      "id": "SS-128",
       "title": "EOL Software: OS End-of-Life",
       "aliases": [
         "EOL Software: OS End-of-Life: {label}"
@@ -11087,7 +11087,7 @@
       "category": "EOL Software"
     },
     {
-      "id": "SS-019",
+      "id": "SS-129",
       "title": "OS Version Detected",
       "aliases": [
         "OS Version Detected: {final_os}"
@@ -11129,7 +11129,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-020",
+      "id": "SS-130",
       "title": "Known Vulnerability: Public Exploit Available",
       "aliases": [
         "Known Vulnerability: Public Exploit Available: {cve}"
@@ -11171,7 +11171,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-021",
+      "id": "SS-131",
       "title": "Credential Capture: Responder Hash Capture",
       "aliases": [
         "Credential Capture: Responder Captured {ht} Hashes"
@@ -11213,7 +11213,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS-022",
+      "id": "SS-132",
       "title": "Credential Capture: Responder Credential Capture",
       "aliases": [
         "Credential Capture: Responder Captured {proto} Credentials"
@@ -11255,7 +11255,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS-023",
+      "id": "SS-133",
       "title": "SMB Vulnerability: SMB Share Enumerated",
       "aliases": [],
       "source_tools": [
@@ -11298,7 +11298,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS-024",
+      "id": "SS-134",
       "title": "SMB Vulnerability: SMB Share Exists (No Access)",
       "aliases": [],
       "source_tools": [
@@ -11338,7 +11338,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS-025",
+      "id": "SS-135",
       "title": "SMB Vulnerability: SMB Share Read Access",
       "aliases": [],
       "source_tools": [
@@ -11380,7 +11380,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS-026",
+      "id": "SS-136",
       "title": "Software Version Detected",
       "aliases": [
         "Software Version Detected: {_sw_label}"
@@ -11422,10 +11422,10 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-027",
+      "id": "SS-137",
       "title": "SSL/TLS Ciphers: Obsolete Ciphers",
       "aliases": [
-        "SSL/TLS Ciphers: Obsolete Cipher \u2014 {_obs_cipher}"
+        "SSL/TLS Ciphers: Obsolete Cipher — {_obs_cipher}"
       ],
       "source_tools": [
         "scattershot3"
@@ -11468,7 +11468,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS-028",
+      "id": "SS-138",
       "title": "SSL/TLS Vulnerability (Potential)",
       "aliases": [
         "SSL/TLS Vulnerability (Potential): {_tsf_id}"
@@ -11510,7 +11510,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-029",
+      "id": "SS-139",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: {_tsf_id}"
@@ -11552,7 +11552,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-030",
+      "id": "SS-140",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: {name}"
@@ -11594,7 +11594,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-031",
+      "id": "SS-141",
       "title": "Authentication: Working Credentials Found via Brute Force",
       "aliases": [],
       "source_tools": [
@@ -11634,7 +11634,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS-032",
+      "id": "SS-142",
       "title": "Admin Endpoint Exposed",
       "aliases": [
         "Admin Endpoint Exposed: VMware ESXi"
@@ -11679,7 +11679,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS-033",
+      "id": "SS-143",
       "title": "Known Vulnerability: Vulners CVE Match",
       "aliases": [
         "Known Vulnerability: Vulners: {cve_id} (CVSS {score})"
@@ -11721,7 +11721,7 @@
       "category": "Known Vulnerability"
     },
     {
-      "id": "SS-034",
+      "id": "SS-144",
       "title": "Web Vulnerability: WordPress Core Vulnerability",
       "aliases": [
         "Web Vulnerability: WordPress Core Vulnerability: {vuln_title[:80]}"
@@ -11763,7 +11763,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS-035",
+      "id": "SS-145",
       "title": "Web Vulnerability: WordPress Plugin Vulnerability",
       "aliases": [
         "Web Vulnerability: WordPress Plugin Vulnerability: {vuln_title[:65]} ({plugin_slug})"
@@ -11805,7 +11805,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS-036",
+      "id": "SS-146",
       "title": "Web Vulnerability: WordPress Theme Vulnerability",
       "aliases": [
         "Web Vulnerability: WordPress Theme Vulnerability: {vuln_title[:70]} ({theme_slug})"
@@ -11847,7 +11847,7 @@
       "category": "Web Vulnerability"
     },
     {
-      "id": "SS-037",
+      "id": "SS-147",
       "title": "FTP: FTP Anonymous Login Permitted",
       "aliases": [],
       "source_tools": [
@@ -11889,7 +11889,7 @@
       "category": "FTP"
     },
     {
-      "id": "SS-038",
+      "id": "SS-148",
       "title": "SSL/TLS Vulnerability: Heartbleed (CVE-2014-0160)",
       "aliases": [],
       "source_tools": [
@@ -11931,7 +11931,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-039",
+      "id": "SS-149",
       "title": "SSL/TLS Vulnerability: Heartbleed (CVE-2014-0160) Vulnerability Detected",
       "aliases": [
         "Heartbleed",
@@ -11956,7 +11956,7 @@
       "qualys_qids": [
         42430
       ],
-      "owasp_web": "A06:2021 \u2013 Vulnerable and Outdated Components",
+      "owasp_web": "A06:2021 – Vulnerable and Outdated Components",
       "owasp_api": "",
       "nist_csf2": [
         "PR.PS-01",
@@ -12037,7 +12037,7 @@
           "url": "https://github.com/rapid7/metasploit-framework",
           "install": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && bash msfinstall",
           "command": "msfconsole -x 'use auxiliary/scanner/mysql/mysql_login; set RHOSTS TARGET; set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt; run'",
-          "description": "World's most used penetration testing framework \u2014 modules for DB auth testing, exploitation"
+          "description": "World's most used penetration testing framework — modules for DB auth testing, exploitation"
         },
         {
           "name": "testssl.sh",
@@ -12055,7 +12055,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-040",
+      "id": "SS-150",
       "title": "Discovery: Hostname",
       "aliases": [
         "Subdomain Discovered",
@@ -12113,7 +12113,7 @@
       "searchsploit_terms": [],
       "metasploit_modules": [],
       "kev": false,
-      "remediation_brief": "Informational finding \u2014 no immediate remediation required. Ensure discovered hostnames and subdomains are included in the asset inventory and covered by patch management and security scanning. Decommission or remove DNS records for unused or orphaned subdomains to prevent subdomain takeover.",
+      "remediation_brief": "Informational finding — no immediate remediation required. Ensure discovered hostnames and subdomains are included in the asset inventory and covered by patch management and security scanning. Decommission or remove DNS records for unused or orphaned subdomains to prevent subdomain takeover.",
       "remediation_component": "Process",
       "remediation_category": "Asset Management",
       "remediation_effort": "Low",
@@ -12150,7 +12150,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-041",
+      "id": "SS-151",
       "title": "Network Misconfiguration: LLMNR/NBT-NS Broadcast Poisoning Possible",
       "aliases": [
         "LLMNR/NBT-NS Response Captured (Responder)",
@@ -12269,7 +12269,7 @@
           "url": "https://hashcat.net",
           "install": "apt-get install hashcat  OR  brew install hashcat",
           "command": "hashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt  # MD5\nhashcat -m 1000 hashes.txt rockyou.txt  # NTLM",
-          "description": "World's fastest password recovery tool \u2014 GPU-accelerated with 300+ hash types"
+          "description": "World's fastest password recovery tool — GPU-accelerated with 300+ hash types"
         }
       ],
       "description": "scattershot3 detected: LLMNR/NBT-NS Broadcast Poisoning Possible. This finding indicates a security concern that requires review.",
@@ -12279,7 +12279,7 @@
       "category": "Network Misconfiguration"
     },
     {
-      "id": "SS-042",
+      "id": "SS-152",
       "title": "Cookies: Misconfigured SameSite Attribute",
       "aliases": [
         "Cookies: Missing SameSite Attribute",
@@ -12303,7 +12303,7 @@
         84502
       ],
       "qualys_qids": [],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -12389,7 +12389,7 @@
       "category": "Cookies"
     },
     {
-      "id": "SS-043",
+      "id": "SS-153",
       "title": "Cookies: Missing HttpOnly Flag",
       "aliases": [
         "Cookies: Missing SameSite Attribute",
@@ -12413,7 +12413,7 @@
         84502
       ],
       "qualys_qids": [],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -12499,7 +12499,7 @@
       "category": "Cookies"
     },
     {
-      "id": "SS-044",
+      "id": "SS-154",
       "title": "Cookies: Missing SameSite Attribute",
       "aliases": [
         "Cookies: Missing SameSite Attribute",
@@ -12523,7 +12523,7 @@
         84502
       ],
       "qualys_qids": [],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -12609,7 +12609,7 @@
       "category": "Cookies"
     },
     {
-      "id": "SS-045",
+      "id": "SS-155",
       "title": "Cookies: Missing Secure Flag",
       "aliases": [
         "Cookies: Missing SameSite Attribute",
@@ -12633,7 +12633,7 @@
         84502
       ],
       "qualys_qids": [],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -12719,7 +12719,7 @@
       "category": "Cookies"
     },
     {
-      "id": "SS-046",
+      "id": "SS-156",
       "title": "Missing Security Header: Missing Security Headers",
       "aliases": [],
       "source_tools": [
@@ -12761,7 +12761,7 @@
       "category": "Missing Security Header"
     },
     {
-      "id": "SS-047",
+      "id": "SS-157",
       "title": "Database: MSSQL Vulnerability",
       "aliases": [
         "SQL Server Default Credentials",
@@ -12789,7 +12789,7 @@
         19001,
         19003
       ],
-      "owasp_web": "A07:2021 \u2013 Identification and Authentication Failures",
+      "owasp_web": "A07:2021 – Identification and Authentication Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.AA-01",
@@ -12851,7 +12851,7 @@
           "url": "https://github.com/SecureAuthCorp/impacket",
           "install": "pip install impacket",
           "command": "impacket-mssqlclient TARGET/sa@TARGET -p 1433 -windows-auth\nimpacket-mssqlclient TARGET/sa@TARGET -p 1433 -db master",
-          "description": "MSSQL client tool \u2014 test credentials, enumerate databases, enable xp_cmdshell"
+          "description": "MSSQL client tool — test credentials, enumerate databases, enable xp_cmdshell"
         },
         {
           "name": "CrackMapExec",
@@ -12867,7 +12867,7 @@
           "url": "https://nmap.org",
           "install": "apt-get install nmap",
           "command": "nmap -sV -p 3306 --script mysql-info,mysql-empty-password,mysql-brute TARGET\nnmap -sV -p 5432 --script pgsql-brute TARGET\nnmap -sV -p 27017 --script mongodb-info TARGET",
-          "description": "nmap NSE database scripts \u2014 enumerate version, test default/empty credentials, list databases"
+          "description": "nmap NSE database scripts — enumerate version, test default/empty credentials, list databases"
         },
         {
           "name": "Metasploit Framework",
@@ -12875,7 +12875,7 @@
           "url": "https://github.com/rapid7/metasploit-framework",
           "install": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && bash msfinstall",
           "command": "msfconsole -x 'use auxiliary/scanner/mysql/mysql_login; set RHOSTS TARGET; set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt; run'",
-          "description": "World's most used penetration testing framework \u2014 modules for DB auth testing, exploitation"
+          "description": "World's most used penetration testing framework — modules for DB auth testing, exploitation"
         },
         {
           "name": "nuclei",
@@ -12893,7 +12893,7 @@
       "category": "Database"
     },
     {
-      "id": "SS-048",
+      "id": "SS-158",
       "title": "Discovery: Open Port",
       "aliases": [],
       "source_tools": [
@@ -12933,7 +12933,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-049",
+      "id": "SS-159",
       "title": "Discovery: Open Ports",
       "aliases": [
         "Open Ports Identified"
@@ -12975,7 +12975,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-050",
+      "id": "SS-160",
       "title": "Database: Oracle Database Vulnerability",
       "aliases": [
         "Oracle Database Vulnerability (odat)",
@@ -13003,7 +13003,7 @@
         19009,
         19010
       ],
-      "owasp_web": "A07:2021 \u2013 Identification and Authentication Failures",
+      "owasp_web": "A07:2021 – Identification and Authentication Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.AA-01",
@@ -13075,7 +13075,7 @@
           "url": "https://github.com/quentinhardy/odat",
           "install": "git clone https://github.com/quentinhardy/odat.git && pip3 install -r requirements.txt",
           "command": "python3 odat.py all -s TARGET -p 1521 --sysdba\npython3 odat.py passwordguesser -s TARGET -p 1521 -d ORCL",
-          "description": "Oracle database penetration testing tool \u2014 password guessing, privilege escalation, file I/O"
+          "description": "Oracle database penetration testing tool — password guessing, privilege escalation, file I/O"
         },
         {
           "name": "nmap (DB scripts)",
@@ -13083,7 +13083,7 @@
           "url": "https://nmap.org",
           "install": "apt-get install nmap",
           "command": "nmap -sV -p 3306 --script mysql-info,mysql-empty-password,mysql-brute TARGET\nnmap -sV -p 5432 --script pgsql-brute TARGET\nnmap -sV -p 27017 --script mongodb-info TARGET",
-          "description": "nmap NSE database scripts \u2014 enumerate version, test default/empty credentials, list databases"
+          "description": "nmap NSE database scripts — enumerate version, test default/empty credentials, list databases"
         },
         {
           "name": "Metasploit Framework",
@@ -13091,7 +13091,7 @@
           "url": "https://github.com/rapid7/metasploit-framework",
           "install": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && bash msfinstall",
           "command": "msfconsole -x 'use auxiliary/scanner/mysql/mysql_login; set RHOSTS TARGET; set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt; run'",
-          "description": "World's most used penetration testing framework \u2014 modules for DB auth testing, exploitation"
+          "description": "World's most used penetration testing framework — modules for DB auth testing, exploitation"
         }
       ],
       "description": "scattershot3 detected: Oracle Database Vulnerability. This finding indicates a security concern that requires review.",
@@ -13101,7 +13101,7 @@
       "category": "Database"
     },
     {
-      "id": "SS-051",
+      "id": "SS-161",
       "title": "Information Disclosure: Plaintext Credentials in Web File",
       "aliases": [],
       "source_tools": [
@@ -13141,7 +13141,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-052",
+      "id": "SS-162",
       "title": "Injection: Reflected Cross-Site Scripting (XSS)",
       "aliases": [
         "Cross-Site Scripting",
@@ -13182,8 +13182,8 @@
         150013,
         150014
       ],
-      "owasp_web": "A03:2021 \u2013 Injection",
-      "owasp_api": "API3:2023 \u2013 Injection",
+      "owasp_web": "A03:2021 – Injection",
+      "owasp_api": "API3:2023 – Injection",
       "nist_csf2": [
         "PR.DS-02",
         "DE.CM-01"
@@ -13279,7 +13279,7 @@
       "category": "Injection"
     },
     {
-      "id": "SS-053",
+      "id": "SS-163",
       "title": "Credential Capture: Responder Captured Plaintext Credentials",
       "aliases": [],
       "source_tools": [
@@ -13319,7 +13319,7 @@
       "category": "Credential Capture"
     },
     {
-      "id": "SS-054",
+      "id": "SS-164",
       "title": "SMB Vulnerability: SMB Signing Not Required",
       "aliases": [],
       "source_tools": [
@@ -13362,7 +13362,7 @@
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS-055",
+      "id": "SS-165",
       "title": "SNMP: SNMP Default Community String Accepted",
       "aliases": [],
       "source_tools": [
@@ -13405,7 +13405,7 @@
       "category": "SNMP"
     },
     {
-      "id": "SS-056",
+      "id": "SS-166",
       "title": "Injection: SQL Injection (Error-Based)",
       "aliases": [
         "SQLi",
@@ -13451,8 +13451,8 @@
         150023,
         150024
       ],
-      "owasp_web": "A03:2021 \u2013 Injection",
-      "owasp_api": "API3:2023 \u2013 Injection",
+      "owasp_web": "A03:2021 – Injection",
+      "owasp_api": "API3:2023 – Injection",
       "nist_csf2": [
         "DE.CM-01",
         "PR.DS-02"
@@ -13525,7 +13525,7 @@
           "url": "https://github.com/r0oth3x49/ghauri",
           "install": "pip install ghauri",
           "command": "ghauri -u 'https://TARGET/page?id=1' --dbs --batch",
-          "description": "Advanced SQL injection detection tool \u2014 alternative to sqlmap with improved WAF bypass"
+          "description": "Advanced SQL injection detection tool — alternative to sqlmap with improved WAF bypass"
         },
         {
           "name": "nuclei",
@@ -13541,7 +13541,7 @@
           "url": "https://github.com/rapid7/metasploit-framework",
           "install": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && bash msfinstall",
           "command": "msfconsole -x 'use auxiliary/scanner/mysql/mysql_login; set RHOSTS TARGET; set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt; run'",
-          "description": "World's most used penetration testing framework \u2014 modules for DB auth testing, exploitation"
+          "description": "World's most used penetration testing framework — modules for DB auth testing, exploitation"
         }
       ],
       "description": "scattershot3 detected: SQL Injection (Error-Based). This finding indicates a security concern that requires review.",
@@ -13551,7 +13551,7 @@
       "category": "Injection"
     },
     {
-      "id": "SS-057",
+      "id": "SS-167",
       "title": "Discovery: SSL/TLS Certificate",
       "aliases": [
         "SSL/TLS Certificate Information"
@@ -13593,7 +13593,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-058",
+      "id": "SS-168",
       "title": "SSL/TLS Certificate: Self-Signed",
       "aliases": [],
       "source_tools": [
@@ -13635,7 +13635,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS-059",
+      "id": "SS-169",
       "title": "SSL/TLS Ciphers: No Cipher Order Configured",
       "aliases": [],
       "source_tools": [
@@ -13675,7 +13675,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS-060",
+      "id": "SS-170",
       "title": "SSL/TLS DNS: Missing CAA Record",
       "aliases": [
         "SSL/TLS DNS: Missing CAA Record"
@@ -13693,7 +13693,7 @@
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "nessus_plugin_ids": [],
       "qualys_qids": [],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -13773,7 +13773,7 @@
       "category": "SSL/TLS DNS"
     },
     {
-      "id": "SS-061",
+      "id": "SS-171",
       "title": "SSL/TLS Vulnerability: Lucky13 [UNCONFIRMED]",
       "aliases": [
         "SSL/TLS Vulnerability (Potential): Lucky13"
@@ -13815,7 +13815,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-062",
+      "id": "SS-172",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: insecure_redirect"
@@ -13857,7 +13857,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-063",
+      "id": "SS-173",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: ipv4_in_header"
@@ -13899,7 +13899,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-064",
+      "id": "SS-174",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: secure_client_renego"
@@ -13941,7 +13941,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-065",
+      "id": "SS-175",
       "title": "SSL/TLS Vulnerability",
       "aliases": [
         "SSL/TLS Vulnerability: TLS_misses_extension_23"
@@ -13983,7 +13983,7 @@
       "category": "SSL/TLS Vulnerability"
     },
     {
-      "id": "SS-066",
+      "id": "SS-176",
       "title": "SSL/TLS Ciphers: Weak Cipher Category Offered",
       "aliases": [
         "Weak Cipher Identified",
@@ -14016,7 +14016,7 @@
         38170,
         38601
       ],
-      "owasp_web": "A02:2021 \u2013 Cryptographic Failures",
+      "owasp_web": "A02:2021 – Cryptographic Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -14108,7 +14108,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS-067",
+      "id": "SS-177",
       "title": "SSL/TLS Ciphers: Weak Cipher",
       "aliases": [
         "Weak Cipher Identified",
@@ -14141,7 +14141,7 @@
         38170,
         38601
       ],
-      "owasp_web": "A02:2021 \u2013 Cryptographic Failures",
+      "owasp_web": "A02:2021 – Cryptographic Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.DS-02",
@@ -14233,7 +14233,7 @@
       "category": "SSL/TLS Ciphers"
     },
     {
-      "id": "SS-068",
+      "id": "SS-178",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "Default Admin Credentials",
@@ -14270,8 +14270,8 @@
         150100,
         150101
       ],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
-      "owasp_api": "API2:2023 \u2013 Broken Authentication",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
+      "owasp_api": "API2:2023 – Broken Authentication",
       "nist_csf2": [
         "PR.AA-01",
         "DE.CM-01"
@@ -14353,7 +14353,7 @@
           "url": "https://github.com/rapid7/metasploit-framework",
           "install": "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && bash msfinstall",
           "command": "msfconsole -x 'use auxiliary/scanner/mysql/mysql_login; set RHOSTS TARGET; set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt; run'",
-          "description": "World's most used penetration testing framework \u2014 modules for DB auth testing, exploitation"
+          "description": "World's most used penetration testing framework — modules for DB auth testing, exploitation"
         },
         {
           "name": "nuclei",
@@ -14371,7 +14371,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-179",
+      "id": "SS-179",
       "title": "SSH Vulnerability",
       "aliases": [
         "SSH Vulnerability: {cve_id}"
@@ -14381,7 +14381,7 @@
       ],
       "risk": "HIGH",
       "description": "ssh-audit matched the SSH server's banner against its built-in CVE database and identified one or more known vulnerabilities affecting the running version of OpenSSH, Dropbear, or Tectia SSH. The CVE ID, CVSS score, and a short description are recorded in the finding Output field; full details are available in the saved ssh-audit JSON report.",
-      "impact": "Depending on the specific CVE, an attacker may achieve remote code execution, authentication bypass, user enumeration, host-key spoofing, denial of service, or memory disclosure. Banner-matched CVEs are pre-exploit indicators \u2014 the host running an affected version is the necessary precondition for exploitation, even when no public PoC has been tested against this specific deployment.",
+      "impact": "Depending on the specific CVE, an attacker may achieve remote code execution, authentication bypass, user enumeration, host-key spoofing, denial of service, or memory disclosure. Banner-matched CVEs are pre-exploit indicators — the host running an affected version is the necessary precondition for exploitation, even when no public PoC has been tested against this specific deployment.",
       "cwe": [
         "CWE-1395",
         "CWE-1104"
@@ -14420,7 +14420,7 @@
       "category": "SSH Vulnerability"
     },
     {
-      "id": "SS3-180",
+      "id": "SS-180",
       "title": "SSH Configuration: Algorithm Hardening",
       "aliases": [
         "SSH Algorithm Hardening Recommendations"
@@ -14468,7 +14468,7 @@
       "category": "SSH Configuration"
     },
     {
-      "id": "SS3-181",
+      "id": "SS-181",
       "title": "Unauthenticated Access: VNC: No Authentication Required",
       "aliases": [
         "VNC No Auth",
@@ -14546,7 +14546,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-182",
+      "id": "SS-182",
       "title": "Discovery: VNC: Authentication Required But Accessible",
       "aliases": [
         "VNC Exposed",
@@ -14594,7 +14594,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-183",
+      "id": "SS-183",
       "title": "Unauthenticated Access: WinRM: No Authentication Required",
       "aliases": [
         "WinRM No Auth",
@@ -14667,7 +14667,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-184",
+      "id": "SS-184",
       "title": "Discovery: WinRM Service",
       "aliases": [
         "WinRM Detected",
@@ -14720,7 +14720,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-185",
+      "id": "SS-185",
       "title": "Insecure Protocol Detected: WinRM (Cleartext)",
       "aliases": [
         "WinRM HTTP",
@@ -14788,8 +14788,8 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-186",
-      "title": "Insecure Protocol Detected: Telnet Service Exposed \u2014 Cleartext Protocol",
+      "id": "SS-186",
+      "title": "Insecure Protocol Detected: Telnet Service Exposed — Cleartext Protocol",
       "aliases": [
         "Telnet Exposed",
         "Telnet Cleartext"
@@ -14865,7 +14865,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-187",
+      "id": "SS-187",
       "title": "Unauthenticated Access: Kubernetes API: Unauthenticated Access",
       "aliases": [
         "K8s Unauthenticated",
@@ -14944,11 +14944,11 @@
         "curl"
       ],
       "description": "The Kubernetes API server is accessible without authentication. Unauthenticated requests can list, create, and modify cluster resources including pods, secrets, and deployments.",
-      "impact": "An attacker can fully compromise the Kubernetes cluster \u2014 deploying malicious containers, exfiltrating secrets (including cloud credentials and TLS keys), pivoting to other infrastructure, and achieving persistent backdoor access.",
+      "impact": "An attacker can fully compromise the Kubernetes cluster — deploying malicious containers, exfiltrating secrets (including cloud credentials and TLS keys), pivoting to other infrastructure, and achieving persistent backdoor access.",
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-188",
+      "id": "SS-188",
       "title": "Unauthenticated Access: Kubelet API: Unauthenticated Access",
       "aliases": [
         "Kubelet No Auth",
@@ -15013,7 +15013,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-189",
+      "id": "SS-189",
       "title": "Discovery: Kubernetes API Endpoint Detected",
       "aliases": [
         "K8s Detected",
@@ -15059,7 +15059,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-190",
+      "id": "SS-190",
       "title": "Unauthenticated Access: Rsync: Anonymous Module Access",
       "aliases": [
         "Rsync No Auth",
@@ -15132,7 +15132,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-191",
+      "id": "SS-191",
       "title": "Network Misconfiguration: Java RMI Registry Exposed",
       "aliases": [
         "RMI Registry",
@@ -15200,7 +15200,7 @@
       "category": "Network Misconfiguration"
     },
     {
-      "id": "SS3-192",
+      "id": "SS-192",
       "title": "Memcached: Unauthenticated Access",
       "aliases": [
         "Memcached No Auth",
@@ -15279,7 +15279,7 @@
       "category": "Memcached"
     },
     {
-      "id": "SS3-193",
+      "id": "SS-193",
       "title": "Elasticsearch: Unauthenticated Access",
       "aliases": [
         "Elasticsearch No Auth",
@@ -15357,7 +15357,7 @@
       "category": "Elasticsearch"
     },
     {
-      "id": "SS3-194",
+      "id": "SS-194",
       "title": "IoT: MQTT Broker: No Authentication Required",
       "aliases": [
         "MQTT No Auth",
@@ -15425,7 +15425,7 @@
       "category": "IoT"
     },
     {
-      "id": "SS3-195",
+      "id": "SS-195",
       "title": "IoT: MQTT Broker Detected",
       "aliases": [
         "MQTT Detected",
@@ -15470,7 +15470,7 @@
       "category": "IoT"
     },
     {
-      "id": "SS3-196",
+      "id": "SS-196",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "RabbitMQ Default Creds",
@@ -15543,11 +15543,11 @@
         "rabbitmqadmin"
       ],
       "description": "The RabbitMQ management UI is accessible with default credentials (guest/guest). The management API returned cluster overview data confirming full administrative access.",
-      "impact": "An attacker gains full administrative control of the message broker \u2014 able to read, modify, and delete message queues, create new users, access published messages containing potentially sensitive data, and disrupt message-dependent applications.",
+      "impact": "An attacker gains full administrative control of the message broker — able to read, modify, and delete message queues, create new users, access published messages containing potentially sensitive data, and disrupt message-dependent applications.",
       "category": "Authentication"
     },
     {
-      "id": "SS3-197",
+      "id": "SS-197",
       "title": "Admin Endpoint Exposed",
       "aliases": [
         "RabbitMQ Management",
@@ -15594,7 +15594,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS3-198",
+      "id": "SS-198",
       "title": "Discovery: AMQP Service Detected",
       "aliases": [
         "AMQP Detected",
@@ -15639,7 +15639,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-199",
+      "id": "SS-199",
       "title": "Insecure Protocol Detected: POP3: STARTTLS Not Supported",
       "aliases": [
         "POP3 No STARTTLS",
@@ -15708,7 +15708,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-200",
+      "id": "SS-200",
       "title": "Insecure Protocol Detected: IMAP: STARTTLS Not Supported",
       "aliases": [
         "IMAP No STARTTLS",
@@ -15775,7 +15775,7 @@
       "category": "Insecure Protocol Detected"
     },
     {
-      "id": "SS3-201",
+      "id": "SS-201",
       "title": "Information Disclosure: Cloud Metadata Endpoint Accessible",
       "aliases": [
         "SSRF Cloud Metadata",
@@ -15844,11 +15844,11 @@
         "curl"
       ],
       "description": "The cloud instance metadata endpoint (169.254.169.254) is accessible from an internal web service, indicating potential SSRF vulnerability or misconfigured network controls.",
-      "impact": "An attacker can extract cloud IAM temporary credentials, enabling full compromise of the cloud environment \u2014 lateral movement to other cloud services, data exfiltration from S3/Blob/GCS, and privilege escalation.",
+      "impact": "An attacker can extract cloud IAM temporary credentials, enabling full compromise of the cloud environment — lateral movement to other cloud services, data exfiltration from S3/Blob/GCS, and privilege escalation.",
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-202",
+      "id": "SS-202",
       "title": "Unauthenticated Access: Jenkins: Unauthenticated Groovy Console (RCE)",
       "aliases": [
         "Jenkins Script Console",
@@ -15930,7 +15930,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-203",
+      "id": "SS-203",
       "title": "Unauthenticated Access: Jenkins: Unauthenticated Management Console",
       "aliases": [
         "Jenkins Manage",
@@ -15999,7 +15999,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-204",
+      "id": "SS-204",
       "title": "Active Directory: Kerberoastable Service Accounts Identified",
       "aliases": [
         "Kerberoasting",
@@ -16072,8 +16072,8 @@
       "category": "Active Directory"
     },
     {
-      "id": "SS3-205",
-      "title": "LDAP: Anonymous Enumeration \u2014 Users and Groups Discovered",
+      "id": "SS-205",
+      "title": "LDAP: Anonymous Enumeration — Users and Groups Discovered",
       "aliases": [
         "LDAP Anonymous Bind Enumeration",
         "LDAP User Enumeration"
@@ -16148,7 +16148,7 @@
       "category": "LDAP"
     },
     {
-      "id": "SS3-206",
+      "id": "SS-206",
       "title": "SMB Vulnerability: SMBv3 Remote Code Execution (CVE-2020-0796)",
       "aliases": [
         "SMBGhost",
@@ -16223,11 +16223,11 @@
         "metasploit"
       ],
       "description": "The host is vulnerable to CVE-2020-0796 (SMBGhost), a buffer overflow in SMBv3 compression handling in Windows 10 (1903/1909) and Server 2019. Detected via nmap smb-vuln-cve-2020-0796 NSE script.",
-      "impact": "An unauthenticated attacker can achieve remote code execution with SYSTEM privileges via a specially crafted SMBv3 compressed packet. This is a wormable vulnerability \u2014 no user interaction required.",
+      "impact": "An unauthenticated attacker can achieve remote code execution with SYSTEM privileges via a specially crafted SMBv3 compressed packet. This is a wormable vulnerability — no user interaction required.",
       "category": "SMB Vulnerability"
     },
     {
-      "id": "SS3-207",
+      "id": "SS-207",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "FTP Weak Credentials",
@@ -16253,7 +16253,7 @@
         57792
       ],
       "qualys_qids": [],
-      "owasp_web": "A07:2021 \u2013 Identification and Authentication Failures",
+      "owasp_web": "A07:2021 – Identification and Authentication Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.AC-1",
@@ -16317,7 +16317,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-208",
+      "id": "SS-208",
       "title": "Authentication: FTP Brute Force Protection Not Detected",
       "aliases": [
         "FTP No Rate Limiting",
@@ -16336,7 +16336,7 @@
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
       "nessus_plugin_ids": [],
       "qualys_qids": [],
-      "owasp_web": "A07:2021 \u2013 Identification and Authentication Failures",
+      "owasp_web": "A07:2021 – Identification and Authentication Failures",
       "owasp_api": "",
       "nist_csf2": [
         "PR.AC-7",
@@ -16388,7 +16388,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS-069",
+      "id": "SS-209",
       "title": "Information Disclosure: Internal IP in HTTP Response",
       "aliases": [
         "Private IP Address Disclosure",
@@ -16452,7 +16452,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-070",
+      "id": "SS-210",
       "title": "Discovery: Default Webpage Detected",
       "aliases": [
         "Outdated Website Detected",
@@ -16515,7 +16515,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS-071",
+      "id": "SS-211",
       "title": "Unauthenticated Access: Unauthenticated Docker API Exposed",
       "aliases": [
         "Docker API Accessible Without Authentication",
@@ -16596,7 +16596,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS-072",
+      "id": "SS-212",
       "title": "Authentication Bypass: PostgreSQL Trust Authentication Enabled",
       "aliases": [
         "PostgreSQL No Password Required",
@@ -16677,7 +16677,7 @@
       "category": "Authentication Bypass"
     },
     {
-      "id": "SS-073",
+      "id": "SS-213",
       "title": "Unauthenticated Access: Unauthenticated CouchDB Access",
       "aliases": [
         "CouchDB Unauthenticated Database Listing",
@@ -16758,7 +16758,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS-074",
+      "id": "SS-214",
       "title": "Unauthenticated Access: Grafana Unauthenticated API Access",
       "aliases": [
         "Grafana API Accessible Without Authentication",
@@ -16831,7 +16831,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS-075",
+      "id": "SS-215",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "Grafana Default Password"
@@ -16911,7 +16911,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS-076",
+      "id": "SS-216",
       "title": "Unauthenticated Access: Unauthenticated Kibana Access",
       "aliases": [
         "Kibana API Accessible Without Authentication"
@@ -16989,7 +16989,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS-077",
+      "id": "SS-217",
       "title": "Unauthenticated Access: Cassandra Unauthenticated CQL Access",
       "aliases": [
         "Cassandra Native Protocol Accessible Without Authentication",
@@ -17062,7 +17062,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS-078",
+      "id": "SS-218",
       "title": "Sensitive File Exposed: Git Repository Exposed via Web",
       "aliases": [
         ".git Exposure",
@@ -17137,7 +17137,7 @@
       "category": "Sensitive File Exposed"
     },
     {
-      "id": "SS-079",
+      "id": "SS-219",
       "title": "Web Misconfiguration: Unsafe Methods Enabled",
       "aliases": [
         "Dangerous HTTP Methods Allowed",
@@ -17216,7 +17216,7 @@
       "category": "Web Misconfiguration"
     },
     {
-      "id": "SS-080",
+      "id": "SS-220",
       "title": "Web Misconfiguration: Unsafe Methods Enabled",
       "aliases": [
         "TRACE Method Allowed",
@@ -17294,7 +17294,7 @@
       "category": "Web Misconfiguration"
     },
     {
-      "id": "SS-081",
+      "id": "SS-221",
       "title": "Sensitive File Exposed: Status Page Exposed",
       "aliases": [
         "Apache Server Status Exposed",
@@ -17373,7 +17373,7 @@
       "category": "Sensitive File Exposed"
     },
     {
-      "id": "SS-082",
+      "id": "SS-222",
       "title": "Information Disclosure: Internal Hostname in HTTP Response",
       "aliases": [
         "Internal Hostname Leak",
@@ -17443,7 +17443,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-083",
+      "id": "SS-223",
       "title": "Debug Endpoint Exposed",
       "aliases": [
         "Spring Boot Actuator Exposed",
@@ -17522,7 +17522,7 @@
       "category": "Exposed Admin/Debug Endpoint"
     },
     {
-      "id": "SS-084",
+      "id": "SS-224",
       "title": "Sensitive File Exposed: PHP Info Page Exposed",
       "aliases": [
         "phpinfo() Accessible",
@@ -17598,7 +17598,7 @@
       "category": "Sensitive File Exposed"
     },
     {
-      "id": "SS-085",
+      "id": "SS-225",
       "title": "Information Disclosure: DNS Server Version Disclosed",
       "aliases": [
         "DNS Server Version Disclosed via CHAOS Query",
@@ -17672,7 +17672,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-086",
+      "id": "SS-226",
       "title": "Enumeration: SMTP Mailing List Enumeration via EXPN",
       "aliases": [
         "SMTP EXPN Enabled",
@@ -17748,7 +17748,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS-087",
+      "id": "SS-227",
       "title": "SSL/TLS Certificate: Hostname Mismatch",
       "aliases": [
         "TLS Certificate Hostname Mismatch",
@@ -17821,7 +17821,7 @@
       "category": "SSL/TLS Certificate"
     },
     {
-      "id": "SS-088",
+      "id": "SS-228",
       "title": "Information Disclosure: Sensitive Path in robots.txt",
       "aliases": [
         "Robots.txt Information Disclosure",
@@ -17872,7 +17872,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-089",
+      "id": "SS-229",
       "title": "Information Disclosure: Internal Hostname in SAN",
       "aliases": [
         "Internal Hostnames in Certificate SAN",
@@ -17940,7 +17940,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-090",
+      "id": "SS-230",
       "title": "Network Misconfiguration: UPnP/SSDP Service Responding",
       "aliases": [
         "UPnP Exposed",
@@ -18017,7 +18017,7 @@
       "category": "Network Misconfiguration"
     },
     {
-      "id": "SS-091",
+      "id": "SS-231",
       "title": "Unauthenticated Access: MongoDB Unauthenticated Access",
       "aliases": [
         "MongoDB No Auth",
@@ -18041,8 +18041,8 @@
       "qualys_qids": [
         370039
       ],
-      "owasp_web": "A05:2021 \u2013 Security Misconfiguration",
-      "owasp_api": "API8:2023 \u2013 Security Misconfiguration",
+      "owasp_web": "A05:2021 – Security Misconfiguration",
+      "owasp_api": "API8:2023 – Security Misconfiguration",
       "nist_csf2": [
         "PR.AA-01"
       ],
@@ -18097,7 +18097,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-209",
+      "id": "SS-232",
       "title": "Information Disclosure: Directory Listing Enabled",
       "aliases": [
         "Index of / Enabled",
@@ -18169,7 +18169,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-210",
+      "id": "SS-233",
       "title": "SSL/TLS Forward Secrecy: Not Supported",
       "aliases": [
         "No Forward Secrecy",
@@ -18225,7 +18225,7 @@
       "category": "SSL/TLS Forward Secrecy"
     },
     {
-      "id": "SS3-211",
+      "id": "SS-234",
       "title": "SSH Configuration: Password Authentication Enabled",
       "aliases": [
         "SSH Password Authentication Enabled",
@@ -18311,7 +18311,7 @@
       "category": "SSH Configuration"
     },
     {
-      "id": "SS3-212",
+      "id": "SS-235",
       "title": "SSH Configuration: Password Authentication Only",
       "aliases": [
         "SSH Password-Only Authentication (No Public Key)",
@@ -18393,12 +18393,12 @@
         "nmap --script ssh-auth-methods",
         "ssh-audit"
       ],
-      "description": "The SSH server accepts only password-based authentication methods (password and/or keyboard-interactive) with no public key authentication available. This is a significant security weakness \u2014 the server cannot accept key-based authentication at all, making brute-force the only barrier to unauthorized access.",
+      "description": "The SSH server accepts only password-based authentication methods (password and/or keyboard-interactive) with no public key authentication available. This is a significant security weakness — the server cannot accept key-based authentication at all, making brute-force the only barrier to unauthorized access.",
       "impact": "Without public key authentication, the SSH server relies entirely on password strength for security. An attacker can mount online brute-force or credential-stuffing attacks with no cryptographic barrier. The absence of public key support also prevents deployment of certificate-based or hardware-token SSH authentication. This configuration violates CIS Benchmark and DISA STIG requirements for SSH hardening.",
       "category": "SSH Configuration"
     },
     {
-      "id": "SS3-213",
+      "id": "SS-236",
       "title": "Discovery: O365 Tenant Detected",
       "aliases": [
         "Enumeration: O365 Tenant Detected"
@@ -18451,7 +18451,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-214",
+      "id": "SS-237",
       "title": "Enumeration: O365 Account Enumeration",
       "aliases": [
         "Enumeration: O365 Account Validation"
@@ -18523,7 +18523,7 @@
       "category": "Enumeration"
     },
     {
-      "id": "SS3-215",
+      "id": "SS-238",
       "title": "Unauthenticated Access: Unauthenticated X11 Display Access",
       "aliases": [
         "X11 Open Display",
@@ -18611,7 +18611,7 @@
       "category": "Unauthenticated Access"
     },
     {
-      "id": "SS3-216",
+      "id": "SS-239",
       "title": "Discovery: X11 Display Detected (Authentication Required)",
       "aliases": [
         "X Window System Detected"
@@ -18654,7 +18654,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-217",
+      "id": "SS-240",
       "title": "Authentication: Default Credentials Accepted",
       "aliases": [
         "BruteSpray Default Credentials",
@@ -18745,7 +18745,7 @@
       "category": "Authentication"
     },
     {
-      "id": "SS3-218",
+      "id": "SS-241",
       "title": "Authentication: Weak Credentials",
       "aliases": [
         "BruteSpray Weak Credentials",
@@ -18857,7 +18857,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-219",
+      "id": "SS-242",
       "title": "OS Version Detected [Inferred]",
       "description": "Operating system inferred from software version analysis and port fingerprinting rather than direct nmap OS detection or SSH banner identification. Inference sources include IIS version to Windows Server edition mapping, SQL Server version correlation, OpenSSH banner to Linux distribution mapping, Cockpit version to RHEL mapping, Microsoft service software presence, VMware ESXi detection, and Windows-characteristic port combinations (RDP, SMB, MSRPC, WinRM).",
       "impact": "Accurate OS identification enables targeted vulnerability assessment, patch validation, and compliance scope determination. Inferred OS guides the tester toward OS-specific attack vectors, default credential databases, and known exploit chains. Without OS identification, vulnerability assessment is less targeted and may miss platform-specific weaknesses.",
@@ -18866,7 +18866,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Domain Controller"
+        "Discovery: Server Role Identified — Domain Controller"
       ],
       "source_tools": [
         "scattershot3"
@@ -18908,7 +18908,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-220",
+      "id": "SS-243",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as an Active Directory Domain Controller based on Kerberos (88/tcp), LDAP (389/tcp), and supporting services (Global Catalog, DNS, SMB). Domain Controllers are the central authentication and authorization authority for Windows Active Directory environments.",
       "impact": "Domain Controllers hold the keys to the entire Active Directory environment. Compromise of a DC grants access to all domain-joined systems, user credentials (NTDS.dit), Group Policy Objects, and Kerberos ticket-granting services. DCs are prime targets for Kerberoasting, DCSync, Golden Ticket, and Pass-the-Hash attacks. Identifying DCs early directs the tester to the highest-value targets.",
@@ -18917,7 +18917,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 DNS Server"
+        "Discovery: Server Role Identified — DNS Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -18959,7 +18959,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-221",
+      "id": "SS-244",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a DNS server based on port 53 (TCP/UDP) and optionally detected DNS software (BIND, dnsmasq, Unbound, PowerDNS, Microsoft DNS).",
       "impact": "DNS servers reveal internal network topology, naming conventions, and service locations through zone transfers (AXFR) and record enumeration. A compromised DNS server enables DNS poisoning, traffic redirection, and man-in-the-middle attacks across the entire network.",
@@ -18968,7 +18968,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 DHCP Server"
+        "Discovery: Server Role Identified — DHCP Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19010,7 +19010,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-222",
+      "id": "SS-245",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a DHCP server based on port 67/udp and optionally detected DHCP software (ISC DHCP, dnsmasq).",
       "impact": "DHCP servers control IP address assignment and can push configuration to all clients including DNS servers, default gateways, and proxy settings. A rogue or compromised DHCP server enables network-wide man-in-the-middle attacks via malicious gateway or DNS injection.",
@@ -19019,7 +19019,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Mail Server"
+        "Discovery: Server Role Identified — Mail Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19061,7 +19061,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-223",
+      "id": "SS-246",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a mail server based on SMTP (25/tcp) and optionally POP3/IMAP/submission ports (110, 143, 465, 587, 993, 995) with detected mail software (Postfix, Sendmail, Exim, Exchange, Dovecot).",
       "impact": "Mail servers process and store organizational email containing sensitive communications, credentials, and attachments. They are targets for credential harvesting, phishing relay, open relay abuse, and data exfiltration. Exchange servers in particular may expose OWA and EWS interfaces with known exploitation chains (ProxyShell, ProxyLogon).",
@@ -19070,7 +19070,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Web Server"
+        "Discovery: Server Role Identified — Web Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19112,7 +19112,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-224",
+      "id": "SS-247",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a web server based on HTTP/HTTPS ports (80, 443, 8080, 8443) and optionally detected web server software (Nginx, Apache, IIS, Tomcat, Lighttpd, Caddy, HAProxy).",
       "impact": "Web servers host applications, APIs, and administrative interfaces that represent a significant portion of the external attack surface. Identification enables targeted web vulnerability scanning, technology-specific exploit testing, and web application penetration testing.",
@@ -19121,7 +19121,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Database Server"
+        "Discovery: Server Role Identified — Database Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19163,7 +19163,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-225",
+      "id": "SS-248",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a database server based on database ports (MySQL 3306, PostgreSQL 5432, MSSQL 1433, Oracle 1521, MongoDB 27017, Redis 6379, Cassandra 9042) and optionally detected database software.",
       "impact": "Database servers store the organization's structured data including user records, financial data, and application state. Direct database access enables data exfiltration, privilege escalation via stored procedures, and lateral movement through linked servers or database links. Exposed database ports are high-value targets for credential brute-forcing.",
@@ -19172,7 +19172,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 File Server"
+        "Discovery: Server Role Identified — File Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19214,7 +19214,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-226",
+      "id": "SS-249",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a file server based on SMB (445/tcp), NetBIOS (139/tcp), NFS (2049/tcp), and RPC (111/tcp) port combinations.",
       "impact": "File servers contain shared documents, configuration files, scripts, and potentially credentials or sensitive data in accessible shares. SMB shares are prime targets for credential relay attacks (NTLM relay), sensitive data discovery, and lateral movement. NFS exports may allow unauthorized access when misconfigured.",
@@ -19223,7 +19223,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Print Server"
+        "Discovery: Server Role Identified — Print Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19259,7 +19259,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-227",
+      "id": "SS-250",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a print server based on IPP (631/tcp), LPD (515/tcp), or JetDirect (9100/tcp) ports and optionally CUPS software detection.",
       "impact": "Print servers process documents that may contain sensitive information. Print protocols (IPP, LPD, JetDirect) historically have weak authentication and known vulnerabilities. CUPS servers may expose administrative interfaces and have been subject to remote code execution vulnerabilities.",
@@ -19268,7 +19268,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Proxy/Load Balancer"
+        "Discovery: Server Role Identified — Proxy/Load Balancer"
       ],
       "source_tools": [
         "scattershot3"
@@ -19310,7 +19310,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-228",
+      "id": "SS-251",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a proxy or load balancer based on common proxy ports (3128, 8080, 8443) and optionally detected software (Squid, HAProxy, Nginx, Varnish, Envoy, Traefik, F5).",
       "impact": "Proxy and load balancer infrastructure reveals backend server topology and may expose administrative interfaces. Misconfigured proxies can enable server-side request forgery (SSRF), cache poisoning, and access to internal-only services. Load balancer admin panels may grant control over traffic routing.",
@@ -19319,7 +19319,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 VPN Gateway"
+        "Discovery: Server Role Identified — VPN Gateway"
       ],
       "source_tools": [
         "scattershot3"
@@ -19361,7 +19361,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-229",
+      "id": "SS-252",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a VPN gateway based on OpenVPN (1194/tcp/udp), IKE (500/udp), NAT-T (4500/udp), L2TP (1701/udp), or PPTP (1723/tcp) ports and optionally detected VPN software.",
       "impact": "VPN gateways are the entry point to internal networks from external locations. Compromising a VPN gateway grants authenticated access to the internal network segment. VPN appliances have been subject to critical vulnerabilities (Pulse Secure, Fortinet, Cisco AnyConnect) that enable pre-authentication remote code execution.",
@@ -19370,7 +19370,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 RADIUS Server"
+        "Discovery: Server Role Identified — RADIUS Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19412,7 +19412,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-230",
+      "id": "SS-253",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a RADIUS authentication server based on authentication (1812/udp) and accounting (1813/udp) ports and optionally detected RADIUS software (FreeRADIUS).",
       "impact": "RADIUS servers centralize network access authentication for VPN, wireless, and 802.1X wired access. Compromising a RADIUS server enables authentication bypass for all connected network access infrastructure, potentially granting access to every network segment protected by 802.1X or VPN authentication.",
@@ -19421,7 +19421,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Monitoring Server"
+        "Discovery: Server Role Identified — Monitoring Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19463,7 +19463,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-231",
+      "id": "SS-254",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a monitoring or observability server based on SNMP (161-162/udp), Prometheus (9090/tcp), Grafana (3000/tcp), Kibana (5601/tcp), or Elasticsearch (9200/tcp) port combinations and optionally detected monitoring software.",
       "impact": "Monitoring servers aggregate telemetry, logs, and metrics from across the infrastructure, providing a comprehensive view of network topology, service health, and security events. Compromising a monitoring server reveals the full infrastructure map and may expose credentials stored in data source configurations. SNMP community strings and monitoring agent credentials are high-value targets.",
@@ -19472,7 +19472,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Virtualization Host"
+        "Discovery: Server Role Identified — Virtualization Host"
       ],
       "source_tools": [
         "scattershot3"
@@ -19514,7 +19514,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-232",
+      "id": "SS-255",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a virtualization host based on VMware (902/tcp, 443/tcp), Proxmox (8006/tcp) ports and optionally detected hypervisor software (ESXi, VMware, Proxmox, vCenter).",
       "impact": "Virtualization hosts run multiple virtual machines and represent high-value targets. Compromising a hypervisor grants access to all hosted VMs, their virtual disks, memory contents, and network traffic. ESXi and vCenter have been subject to critical vulnerabilities enabling remote code execution and VM escape.",
@@ -19523,7 +19523,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 CI/CD Server"
+        "Discovery: Server Role Identified — CI/CD Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19565,7 +19565,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-233",
+      "id": "SS-256",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a CI/CD server based on Jenkins (8080/tcp, 50000/tcp), GitLab, TeamCity, or Bamboo port and software detection.",
       "impact": "CI/CD servers have access to source code repositories, build artifacts, deployment credentials, and production infrastructure. Compromising a CI/CD pipeline enables supply chain attacks, credential theft from build environments, and code injection into production deployments. Jenkins servers frequently expose unauthenticated script consoles.",
@@ -19574,7 +19574,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Container Host"
+        "Discovery: Server Role Identified — Container Host"
       ],
       "source_tools": [
         "scattershot3"
@@ -19616,7 +19616,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-234",
+      "id": "SS-257",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a container orchestration host based on Docker API (2375-2376/tcp), Kubernetes API (6443/tcp), kubelet (10250/tcp) ports and optionally detected container software (Docker, Kubernetes, Portainer, Rancher).",
       "impact": "Container hosts run containerized workloads and expose orchestration APIs that may grant cluster-wide access. An exposed Docker socket (2375/tcp without TLS) allows arbitrary container creation with host filesystem access. Kubernetes API access enables pod creation, secret extraction, and lateral movement across the cluster.",
@@ -19625,7 +19625,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Identified \u2014 Backup Server"
+        "Discovery: Server Role Identified — Backup Server"
       ],
       "source_tools": [
         "scattershot3"
@@ -19667,7 +19667,7 @@
       "remediation_category": "Asset Management",
       "remediation_effort": "Easy",
       "validation_tools": [],
-      "id": "SS3-235",
+      "id": "SS-258",
       "title": "Discovery: Server Role Identified",
       "description": "Host identified as a backup server based on Veeam (10000/tcp), Bacula/Bareos (9103/tcp), or monitoring agent (6556/tcp) ports and optionally detected backup software.",
       "impact": "Backup servers contain copies of data from across the infrastructure, including databases, file servers, and application data. Compromising a backup server provides access to historical data, potentially including credentials, and may enable restoration of data to attacker-controlled systems. Backup credentials often have broad read access across the environment.",
@@ -19713,7 +19713,7 @@
       "remediation_effort": "Easy",
       "validation_tools": [],
       "_template": true,
-      "id": "SS3-236",
+      "id": "SS-259",
       "title": "Software Detected",
       "description": "Software product identified on a host without a specific version number. While the product name is known, the absence of version information limits vulnerability assessment.",
       "impact": "Identified software presence reveals the technology stack in use. Without version information, targeted CVE matching is not possible, but the product category still aids attack surface mapping.",
@@ -19722,7 +19722,7 @@
     },
     {
       "aliases": [
-        "Discovery: Environment Tier Inferred \u2014 {environment}"
+        "Discovery: Environment Tier Inferred — {environment}"
       ],
       "source_tools": [
         "scattershot3"
@@ -19759,7 +19759,7 @@
       "remediation_effort": "Easy",
       "validation_tools": [],
       "_template": true,
-      "id": "SS3-237",
+      "id": "SS-260",
       "title": "Discovery: Environment Tier Inferred",
       "description": "Server environment tier (e.g. Production, Test, DR, Pre-Production) inferred from hostname naming convention analysis.",
       "impact": "Environment classification reveals network segmentation practices and identifies production systems that handle live data, aiding risk prioritization.",
@@ -19768,7 +19768,7 @@
     },
     {
       "aliases": [
-        "Discovery: Application Identified \u2014 {app_name}"
+        "Discovery: Application Identified — {app_name}"
       ],
       "source_tools": [
         "scattershot3"
@@ -19805,7 +19805,7 @@
       "remediation_effort": "Easy",
       "validation_tools": [],
       "_template": true,
-      "id": "SS3-238",
+      "id": "SS-261",
       "title": "Discovery: Application Identified",
       "description": "Enterprise application identified from hostname naming convention. The hostname pattern matches a known product naming scheme.",
       "impact": "Application identification from hostnames reveals the technology stack without requiring active probing, aiding targeted vulnerability research and attack surface mapping.",
@@ -19814,7 +19814,7 @@
     },
     {
       "aliases": [
-        "Discovery: Hardware Model Identified \u2014 {model}"
+        "Discovery: Hardware Model Identified — {model}"
       ],
       "source_tools": [
         "scattershot3"
@@ -19851,7 +19851,7 @@
       "remediation_effort": "Easy",
       "validation_tools": [],
       "_template": true,
-      "id": "SS3-239",
+      "id": "SS-262",
       "title": "Discovery: Hardware Model Identified",
       "description": "Server hardware model inferred from hostname naming convention. The hostname contains a pattern matching a known server hardware model number.",
       "impact": "Hardware model identification reveals the physical infrastructure platform, which may have known firmware vulnerabilities or BIOS/BMC attack surfaces (e.g., iDRAC, iLO).",
@@ -19860,7 +19860,7 @@
     },
     {
       "aliases": [
-        "Discovery: Server Role Inferred \u2014 {role}"
+        "Discovery: Server Role Inferred — {role}"
       ],
       "source_tools": [
         "scattershot3"
@@ -19897,7 +19897,7 @@
       "remediation_effort": "Easy",
       "validation_tools": [],
       "_template": true,
-      "id": "SS3-240",
+      "id": "SS-263",
       "title": "Discovery: Server Role Identified",
       "description": "Server role inferred from hostname token analysis. Keywords in the hostname suggest a specific server function (e.g., sql=Database, api=API Server, vpn=VPN Gateway).",
       "impact": "Server role identification aids in targeting specific service types and identifying high-value targets such as database servers, domain controllers, or backup systems.",
@@ -19905,7 +19905,7 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-241",
+      "id": "SS-264",
       "title": "SSH Configuration: Keyboard-Interactive Only (No Public Key)",
       "aliases": [
         "SSH Keyboard-Interactive Authentication",
@@ -19978,8 +19978,8 @@
       "category": "SSH Configuration"
     },
     {
-      "id": "SS3-242",
-      "title": "Discovery: Live Host \u2014 No Services Exposed",
+      "id": "SS-265",
+      "title": "Discovery: Live Host — No Services Exposed",
       "aliases": [],
       "source_tools": [
         "scattershot3"
@@ -20033,14 +20033,14 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-243",
-      "title": "Discovery: Live Host \u2014 Filtered (Possible Segmentation)",
+      "id": "SS-266",
+      "title": "Discovery: Live Host — Filtered (Possible Segmentation)",
       "aliases": [],
       "source_tools": [
         "scattershot3"
       ],
       "risk": "INFO",
-      "description": "Host responded to discovery probes (confirmed alive) but 90% or more of scanned ports are filtered \u2014 probes received no response, indicating a firewall or ACL is actively dropping traffic to this host. When an entire subnet exhibits this behavior while adjacent subnets respond normally, it is strong evidence of network segmentation enforcement.",
+      "description": "Host responded to discovery probes (confirmed alive) but 90% or more of scanned ports are filtered — probes received no response, indicating a firewall or ACL is actively dropping traffic to this host. When an entire subnet exhibits this behavior while adjacent subnets respond normally, it is strong evidence of network segmentation enforcement.",
       "impact": "A host behind a fully-filtered firewall indicates active access control enforcement at the network layer. This is a positive security control when intentional (segmentation between VLANs, DMZ boundaries, production/test isolation). Compare against other scanned subnets to map segmentation boundaries. If segmentation is expected, this confirms the control is operating. If unexpected, it may indicate misconfigured ACLs blocking legitimate traffic or an undocumented security zone.",
       "cwe": [],
       "cve_examples": [],
@@ -20097,8 +20097,8 @@
       "category": "Discovery"
     },
     {
-      "id": "SS3-244",
-      "title": "SMB Signing Enforced \u2014 Verify Re-Authentication Bypass Patch (KB5124008)",
+      "id": "SS-267",
+      "title": "SMB Signing Enforced — Verify Re-Authentication Bypass Patch (KB5124008)",
       "aliases": [
         "SMB Signing Bypass via Re-Authentication",
         "SMB Session Re-Auth Identity Mismatch",
@@ -20110,7 +20110,7 @@
       ],
       "risk": "INFO",
       "description": "SMB signing is enforced on this host, which prevents traditional NTLM relay attacks. However, research published October 2026 (blackfield.ch) demonstrated that enforced signing can be bypassed via SMB session re-authentication: an attacker opens a signed session with their own credentials, then re-authenticates it with a relayed privileged identity. The server retains the original signing key (per MS-SMB2 spec) while granting the new identity's privileges. Microsoft silently patched this with a same-identity check in KB5124008 (September 2026).",
-      "impact": "If the target has not applied KB5124008, an attacker with low-privilege domain credentials and a network position for authentication coercion (LLMNR poisoning, PetitPotam, PrinterBug) can relay a privileged user's authentication to this host and gain that user's privileges \u2014 even though SMB signing is enforced. Domain Controllers are the highest-value target for this attack since DCSync or secretsdump becomes possible.",
+      "impact": "If the target has not applied KB5124008, an attacker with low-privilege domain credentials and a network position for authentication coercion (LLMNR poisoning, PetitPotam, PrinterBug) can relay a privileged user's authentication to this host and gain that user's privileges — even though SMB signing is enforced. Domain Controllers are the highest-value target for this attack since DCSync or secretsdump becomes possible.",
       "cwe": [
         "CWE-287",
         "CWE-384"
@@ -20180,7 +20180,7 @@
         "exploit/windows/smb/smb_relay"
       ],
       "kev": false,
-      "remediation_brief": "Install KB5124008 (September 2026 cumulative update) or later on all Windows hosts, prioritizing Domain Controllers. Validate the fix with the NetExec reauth_swap module or patchcheck.py from the reauthx toolkit (blackfield.ch). Continue enforcing SMB signing \u2014 the patch adds a same-identity check on re-authentication that closes this bypass.",
+      "remediation_brief": "Install KB5124008 (September 2026 cumulative update) or later on all Windows hosts, prioritizing Domain Controllers. Validate the fix with the NetExec reauth_swap module or patchcheck.py from the reauthx toolkit (blackfield.ch). Continue enforcing SMB signing — the patch adds a same-identity check on re-authentication that closes this bypass.",
       "remediation_component": "Network",
       "remediation_category": "Network Security",
       "remediation_effort": "Easy",
@@ -20191,7 +20191,7 @@
       "category": "Configuration"
     },
     {
-      "id": "SS3-245",
+      "id": "SS-268",
       "title": "RDP: NTLM Information Disclosure",
       "aliases": [
         "RDP NTLM Info Leak",
@@ -20278,7 +20278,7 @@
       "category": "RDP"
     },
     {
-      "id": "SS-AI-001",
+      "id": "SS-269",
       "title": "AI/ML: Service Exposed",
       "aliases": [
         "AI/ML Service Exposed",
@@ -20375,7 +20375,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-002",
+      "id": "SS-270",
       "title": "AI/ML: AI Service Unauthenticated Access",
       "aliases": [
         "AI Service Unauthenticated Access",
@@ -20477,7 +20477,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-003",
+      "id": "SS-271",
       "title": "AI Model Inventory Disclosed",
       "aliases": [
         "AI Model List Exposed",
@@ -20551,7 +20551,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-004",
+      "id": "SS-272",
       "title": "AI Service Version Disclosed",
       "aliases": [
         "AI Software Version Leak",
@@ -20613,7 +20613,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-005",
+      "id": "SS-273",
       "title": "Non-Standard AI Service Port",
       "aliases": [
         "AI Service on Unexpected Port",
@@ -20659,7 +20659,7 @@
         "nmap",
         "curl"
       ],
-      "description": "An AI/ML service was identified running on a non-standard port \u2014 a port not typically associated with the detected AI platform. This may indicate a custom deployment or attempt to obscure the service.",
+      "description": "An AI/ML service was identified running on a non-standard port — a port not typically associated with the detected AI platform. This may indicate a custom deployment or attempt to obscure the service.",
       "impact": "AI services on non-standard ports may evade standard vulnerability scanning and security monitoring. Automated security tools often only scan well-known AI ports, leaving these services unassessed during routine audits.",
       "_x_severity": "INFO",
       "_x_category": "AI/ML Service Detection",
@@ -20676,7 +20676,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-006",
+      "id": "SS-274",
       "title": "MCP Tool Listing Exposed",
       "aliases": [
         "MCP Tools Enumerated",
@@ -20750,7 +20750,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-007",
+      "id": "SS-275",
       "title": "MCP Exec-Capable Tool Exposed",
       "aliases": [
         "MCP Command Execution Tool",
@@ -20835,7 +20835,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-008",
+      "id": "SS-276",
       "title": "MCP JSON-RPC Endpoint Exposed",
       "aliases": [
         "MCP RPC Exposed",
@@ -20909,7 +20909,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-009",
+      "id": "SS-277",
       "title": "MCP SSE Transport Exposed",
       "aliases": [
         "MCP Server-Sent Events",
@@ -20978,7 +20978,7 @@
       "category": "AI/ML"
     },
     {
-      "id": "SS-AI-010",
+      "id": "SS-278",
       "title": "Environment Variables Exposed",
       "aliases": [
         "Env Vars Disclosed",
@@ -21052,7 +21052,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS-AI-011",
+      "id": "SS-279",
       "title": "Secrets in Debug/Environment Response",
       "aliases": [
         "Secret Exposure in Debug Endpoint",
@@ -21137,7 +21137,7 @@
       "category": "Information Disclosure"
     },
     {
-      "id": "SS3-246",
+      "id": "SS-280",
       "title": "LDAP: Cleartext (Unencrypted) Transport",
       "aliases": [
         "LDAP Cleartext",
@@ -21149,7 +21149,7 @@
       ],
       "risk": "HIGH",
       "description": "The LDAP service does not use TLS encryption. Credentials (including plaintext passwords and NTLM hashes during LDAP simple bind) and all directory queries are transmitted in cleartext, allowing any attacker with network access to intercept authentication credentials, enumerate directory objects, and capture sensitive organizational data through passive network sniffing or active man-in-the-middle attacks.",
-      "impact": "An attacker positioned on the network segment can passively capture LDAP bind credentials (usernames and passwords) transmitted in cleartext. With captured domain credentials, the attacker can authenticate to Active Directory, enumerate all domain objects, escalate privileges through group membership abuse, and move laterally across the environment. On unencrypted LDAP, NTLM relay attacks become trivial \u2014 an attacker can relay captured NTLM authentication to other services including LDAP itself, potentially gaining Domain Admin access through delegation abuse or ACL modification.",
+      "impact": "An attacker positioned on the network segment can passively capture LDAP bind credentials (usernames and passwords) transmitted in cleartext. With captured domain credentials, the attacker can authenticate to Active Directory, enumerate all domain objects, escalate privileges through group membership abuse, and move laterally across the environment. On unencrypted LDAP, NTLM relay attacks become trivial — an attacker can relay captured NTLM authentication to other services including LDAP itself, potentially gaining Domain Admin access through delegation abuse or ACL modification.",
       "cwe": [
         "CWE-319",
         "CWE-523"
@@ -21225,14 +21225,14 @@
       "category": "LDAP"
     },
     {
-      "id": "SS3-247",
+      "id": "SS-281",
       "title": "SSL/TLS Certificate Chain: {position} Certificate Weak Key",
       "aliases": [],
       "source_tools": [
         "scattershot3"
       ],
       "risk": "MEDIUM",
-      "description": "A certificate in the TLS chain uses a public key below industry-minimum strength (RSA < 2048 bits or ECDSA < 256 bits). This applies to intermediate or root CA certificates; leaf certificate weak keys are reported separately as SS3-100.",
+      "description": "A certificate in the TLS chain uses a public key below industry-minimum strength (RSA < 2048 bits or ECDSA < 256 bits). This applies to intermediate or root CA certificates; leaf certificate weak keys are reported separately as SS-100.",
       "impact": "An attacker with sufficient compute resources could factor the weak key and forge certificates for any domain signed by that CA, enabling man-in-the-middle attacks against all services that trust the chain.",
       "cwe": [
         "CWE-326"
@@ -21282,7 +21282,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-248",
+      "id": "SS-282",
       "title": "SSL/TLS Certificate Chain: {position} Certificate Expired",
       "aliases": [],
       "source_tools": [
@@ -21341,7 +21341,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-249",
+      "id": "SS-283",
       "title": "SSL/TLS Certificate Chain: {position} Certificate Uses SHA-1 Signature",
       "aliases": [],
       "source_tools": [
@@ -21400,7 +21400,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-250",
+      "id": "SS-284",
       "title": "SSL/TLS Certificate Chain: Self-Signed Intermediate Certificate",
       "aliases": [],
       "source_tools": [
@@ -21463,7 +21463,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-251",
+      "id": "SS-285",
       "title": "SSL/TLS Certificate Chain: Incomplete Certificate Chain",
       "aliases": [
         "SSL/TLS Certificate: Chain Incomplete"
@@ -21524,7 +21524,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-252",
+      "id": "SS-286",
       "title": "SSL/TLS Certificate Chain: Root CA Included in Chain",
       "aliases": [],
       "source_tools": [
@@ -21564,7 +21564,7 @@
       "category": "Encryption & Cryptography"
     },
     {
-      "id": "SS3-253",
+      "id": "SS-287",
       "title": "Information Disclosure: Email Address in Certificate",
       "aliases": [
         "Email in Certificate SAN",
@@ -21691,7 +21691,7 @@
       "remediation_component": "Server",
       "remediation_category": "Hardening",
       "remediation_effort": "Low",
-      "id": "SS3-254",
+      "id": "SS-288",
       "title": "HTTP: NTLM Information Disclosure",
       "category": "HTTP",
       "description": "The HTTP service discloses internal network information (Windows domain name, computer name, DNS domain name, OS version) via NTLM authentication handshake. This occurs on IIS servers and other Windows web servers configured for Windows Integrated Authentication.",
@@ -21760,7 +21760,7 @@
       "remediation_component": "Server",
       "remediation_category": "Hardening",
       "remediation_effort": "Low",
-      "id": "SS3-255",
+      "id": "SS-289",
       "title": "SMTP: NTLM Information Disclosure",
       "category": "SMTP",
       "description": "The SMTP service discloses internal network information (Windows domain name, computer name, DNS domain name, OS version) via NTLM authentication handshake. This commonly occurs on Exchange SMTP services.",
@@ -21828,7 +21828,7 @@
       "remediation_component": "Server",
       "remediation_category": "Hardening",
       "remediation_effort": "Low",
-      "id": "SS3-256",
+      "id": "SS-290",
       "title": "MSSQL: NTLM Information Disclosure",
       "category": "MSSQL",
       "description": "The MSSQL service discloses internal network information (Windows domain name, computer name, DNS domain name, OS version) via NTLM authentication handshake during the TDS pre-login phase.",
