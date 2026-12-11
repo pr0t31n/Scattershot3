@@ -28091,7 +28091,7 @@ def _check_dns_version(
         out = _r.stdout.decode("utf-8", errors="replace").strip().strip('"')
         if out and "timed out" not in out.lower() and "connection refused" not in out.lower():
             output_mgr.log_finding(
-                title="DNS Server Version Disclosed",
+                title="Information Disclosure: DNS Server Version Disclosed",
                 ip=ip, port=port, hostname=hostname,
                 command=f"dig @{ip} version.bind CHAOS TXT +short",
                 risk="LOW",
