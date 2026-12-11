@@ -1280,6 +1280,10 @@ class CrucibleConsole:
             except Exception:
                 return ""
         else:
+            if not sys.stdin.isatty():
+                # No interactive terminal: cannot prompt, so auto-skip (return "")
+                # rather than block or raise EOFError on input().
+                return ""
             if prompt_type == "password":
                 import getpass as _gp
                 return _gp.getpass(f"  {question}: ")
@@ -5027,6 +5031,17 @@ def check_privileges() -> None:
         print(
             f"{Fore.YELLOW}[~] Running under Crucible — skipping sudo re-exec to keep "
             f"output files accessible.\n"
+            f"    nmap may run in degraded (connect-scan) mode without root.{Style.RESET_ALL}"
+        )
+        return
+
+    # No interactive terminal (orchestrated / piped / redirected stdin): don't
+    # prompt for sudo. Blocking input() would raise a fatal EOFError and abort the
+    # whole scan; silently auto-elevating would be a surprising privilege change.
+    # Proceed unprivileged (degraded connect-scan), matching the Crucible path.
+    if not sys.stdin.isatty():
+        print(
+            f"{Fore.YELLOW}[~] Non-interactive session — skipping sudo elevation prompt.\n"
             f"    nmap may run in degraded (connect-scan) mode without root.{Style.RESET_ALL}"
         )
         return
