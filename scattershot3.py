@@ -1861,6 +1861,32 @@ _TOOL_VER_RE: dict[str, "re.Pattern[str]"] = {
 }
 
 # Valid IPv4 / IPv6 address pattern used to reject filenames accidentally used as IPs
+_SS3_SECHDR_TITLES = {
+    "strict-transport-security":      "Missing Security Header: Missing Strict-Transport-Security Header",
+    "content-security-policy":        "Missing Security Header: Missing Content-Security-Policy Header",
+    "x-frame-options":                "Missing Security Header: Missing X-Frame-Options Header",
+    "x-content-type-options":         "Missing Security Header: Missing X-Content-Type-Options Header",
+    "referrer-policy":                "Missing Security Header: Missing Referrer-Policy Header",
+    "cache-control":                  "Missing Security Header: Missing Cache-Control Header",
+    "permissions-policy":             "Missing Security Header: Missing Permissions-Policy Header",
+    "cross-origin-opener-policy":     "Missing Security Header: Missing Cross-Origin-Opener-Policy Header",
+    "cross-origin-embedder-policy":   "Missing Security Header: Missing Cross-Origin-Embedder-Policy Header",
+    "cross-origin-resource-policy":   "Missing Security Header: Missing Cross-Origin-Resource-Policy Header",
+}
+def _ss3_sechdr_title(header_name):
+    """Map a missing security-header name to its per-header finding title (R2-01)."""
+    return _SS3_SECHDR_TITLES.get((header_name or "").strip().lower(),
+        "Missing Security Header: Unspecified Security Header Missing")
+
+def _ss3_proto_finding_title(proto):
+    """Map a deprecated SSL/TLS protocol to its canonical finding title (R2-02)."""
+    p=(proto or "").upper().replace(" ","")
+    if "SSLV2" in p: return "Insecure Protocol Detected: SSLv2 Enabled"
+    if "SSLV3" in p: return "Insecure Protocol Detected: SSLv3 Enabled"
+    if "1.1" in p or "V11" in p: return "Insecure Protocol Detected: TLS 1.1 Enabled"
+    if "1.0" in p or "V10" in p or p=="TLSV1": return "Insecure Protocol Detected: TLS 1.0 Enabled"
+    return "Insecure Protocol Detected: Deprecated Protocol Version Enabled"
+
 _RE_VALID_HOST = re.compile(r'^\d{1,3}(?:\.\d{1,3}){3}$|^[0-9a-fA-F:]{3,39}$')
 
 # IPv4 address pattern — used in expand_targets() range parsing AND
@@ -3496,7 +3522,7 @@ class OutputManager:
                     # testssl: explicit named vulnerabilities
                     for v in ssl_result.get("vulnerabilities", []):
                         vulns.append({
-                            "title":    "SSL/TLS Vulnerability",
+                            "title":    "SSL/TLS Vulnerability: SSL/TLS Vulnerability",
                             "severity": v.get("severity", ""),
                             "detail":   v.get("status", ""),
                         })
@@ -3508,7 +3534,7 @@ class OutputManager:
                         proto   = proto_entry.get("protocol", "")
                         if enabled and (_RE_WEAK_SSL.search(proto) or _RE_WEAK_TLS.search(proto)):
                             vulns.append({
-                                "title":    "Deprecated Protocol Enabled",
+                                "title":    _ss3_proto_finding_title(proto),
                                 "severity": _proto_risk(proto),
                                 "detail":   status,
                             })
@@ -3536,9 +3562,9 @@ class OutputManager:
                         )
                         if is_weak:
                             vulns.append({
-                                "title":    f"Weak Cipher Accepted: {cipher['cipher']}",
+                                "title":    "SSL/TLS Ciphers: Weak Cipher Suite Enabled",
                                 "severity": "HIGH" if self.scope == "ext" else "MEDIUM",
-                                "detail":   f"{cipher.get('bits','?')} bits",
+                                "detail":   f"{cipher.get('bits','?')} bits — {cipher['cipher']}",
                             })
 
                     # testssl: HIGH/CRITICAL/MEDIUM severity cipher findings
@@ -3546,7 +3572,7 @@ class OutputManager:
                         for finding in ssl_result.get("ciphers_severity", []):
                             if finding["severity"] in ("HIGH", "CRITICAL", "MEDIUM"):
                                 vulns.append({
-                                    "title":    f"Cipher Issue: {finding['detail'][:120]}",
+                                    "title":    "SSL/TLS Ciphers: Weak Cipher Suite Enabled",
                                     "severity": finding["severity"],
                                     "detail":   finding["detail"],
                                 })
@@ -3610,7 +3636,7 @@ class OutputManager:
                             smb_vulns: list[dict] = []
                             if re.search(r"(READ|WRITE|Disk\s+Permissions)", smb_raw, re.IGNORECASE)                                     and smb_label == "null-session":
                                 smb_vulns.append({
-                                    "title":    "SMB Null Session Permitted",
+                                    "title":    "SMB Vulnerability: SMB Null Session Permitted",
                                     "severity": "HIGH" if self.scope == "ext" else "MEDIUM",
                                     "detail":   "Anonymous SMB access permitted.",
                                 })
@@ -4166,7 +4192,7 @@ class OutputManager:
                 else str(self.host_path(_hip).relative_to(self.root))
             )
             self.log_finding(
-                title=f"OS Version Detected [Inferred]: {_h_os}",
+                title="Discovery: OS Version Detected [Inferred]",
                 ip=_hip,
                 port=0,
                 command=[],
@@ -4434,8 +4460,7 @@ class OutputManager:
                 if _hie["environment"]:
                     self.log_finding(
                         title=(
-                            f"Discovery: Environment Tier Inferred — "
-                            f"{_hie['environment']}"
+                            "Discovery: Environment Tier Inferred"
                         ),
                         ip=_hip2, port=0, command=[], hostname=_hn2,
                         risk="INFO",
@@ -4455,8 +4480,7 @@ class OutputManager:
                 for _hia in _hie["applications"]:
                     self.log_finding(
                         title=(
-                            f"Discovery: Application Identified — "
-                            f"{_hia['name']}"
+                            "Discovery: Application Identified"
                         ),
                         ip=_hip2, port=0, command=[], hostname=_hn2,
                         risk="INFO",
@@ -4478,8 +4502,7 @@ class OutputManager:
                     _hw = _hie["hardware"]
                     self.log_finding(
                         title=(
-                            f"Discovery: Hardware Model Identified — "
-                            f"{_hw['model']}"
+                            "Discovery: Hardware Model Identified"
                         ),
                         ip=_hip2, port=0, command=[], hostname=_hn2,
                         risk="INFO",
@@ -4500,8 +4523,7 @@ class OutputManager:
                 for _hir in _hie["roles"]:
                     self.log_finding(
                         title=(
-                            f"Discovery: Server Role Inferred — "
-                            f"{_hir['role']}"
+                            "Discovery: Server Role Identified"
                         ),
                         ip=_hip2, port=0, command=[], hostname=_hn2,
                         risk="INFO",
@@ -6491,7 +6513,7 @@ def _parse_ntlm_info(scripts, script_name, ip, port, hostname, cmd,
     }
     _svc = _svc_labels.get(script_name, script_name.upper())
     output_mgr.log_finding(
-        title=f"{_svc}: NTLM Information Disclosure",
+        title=(f"{_svc}: NTLM Information Disclosure" if _svc in ("RDP","HTTP","SMTP","MSSQL") else "Information Disclosure: NTLM Information Disclosure"),
         ip=ip, port=port, command=cmd, hostname=hostname, risk="INFO",
         description=(
             f"The {_svc} service discloses internal network information via NTLM "
@@ -6856,7 +6878,7 @@ def _parse_nse_findings(
             f"  {Fore.YELLOW}[!] NFS exports on {ip}:{port} ({_nfs_note}){Style.RESET_ALL}"
         )
         output_mgr.log_finding(
-            title=f"Enumeration: NFS Export Points — {_nfs_note}",
+            title="Enumeration: NFS Export Enumerated",
             ip=ip, port=port, command=cmd, hostname=hostname, risk=_nfs_risk,
             description=(
                 "The NFS server exposes mount points accessible over the network. "
@@ -7077,7 +7099,7 @@ def _parse_nse_findings(
                 f"on {ip}:{port}{Style.RESET_ALL}"
             )
             output_mgr.log_finding(
-                title="SMB Signing Enabled but Not Required",
+                title="SMB Vulnerability: SMB Signing Not Required",
                 ip=ip, port=port, command=cmd, hostname=hostname, risk="MEDIUM",
                 description=(
                     "SMB packet signing is supported but NOT required by the server. "
@@ -7109,7 +7131,7 @@ def _parse_nse_findings(
         # ── SMB signing bypass: re-auth identity check (blackfield.ch 2026-10) ──
         if re.search(r"message_signing:\s*required", smb_secmode_out, re.IGNORECASE):
             output_mgr.log_finding(
-                title="SMB Signing Enforced — Verify Re-Authentication Bypass Patch (KB5124008)",
+                title="Configuration: SMB Signing Enforced — Verify Re-Authentication Bypass Patch (KB5124008)",
                 ip=ip, port=port, command=cmd, hostname=hostname, risk="INFO",
                 description=(
                     "SMB signing is enforced on this host, which prevents traditional "
@@ -8341,7 +8363,7 @@ def probe_uncertain_and_nonstandard_ports(
                         port=_port, body_snippet=_ce_body[:4096])
                     if _ce_cls and _ce_cls in _ADMIN_CONSOLE_LABELS:
                         output_mgr.log_finding(
-                            title="Admin Endpoint Exposed",
+                            title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=_r["cmd"], risk="INFO",
                             description=(
@@ -8748,7 +8770,7 @@ def probe_uncertain_and_nonstandard_ports(
                                 _dbg_ok = True
                             if _dbg_ok:
                                 output_mgr.log_finding(
-                                    title="Debug Endpoint Exposed",
+                                    title="Exposed Admin/Debug Endpoint: Debug Endpoint Exposed",
                                     ip=ip, port=_port, hostname=hostname,
                                     command=f"curl -sk {_scheme}://{hostname or ip}:{_port}{_dbg_ep}",
                                     risk="MEDIUM",
@@ -8911,7 +8933,7 @@ def probe_uncertain_and_nonstandard_ports(
                     )
                     if _meta_resp.status_code == 200 and len(_meta_resp.text) > 10 and _cloud_metadata_looks_real(_cloud, _meta_resp.text):
                         output_mgr.log_finding(
-                            title=f"Cloud Metadata Endpoint Accessible ({_cloud})",
+                            title="Information Disclosure: Cloud Metadata Endpoint Accessible",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"HTTP GET {_meta_url}",
                             risk="CRITICAL",
@@ -9009,7 +9031,7 @@ def probe_uncertain_and_nonstandard_ports(
                                  or "Server Version:" in _ss_resp.text
                                  or "Apache Server Information" in _ss_resp.text)):
                         output_mgr.log_finding(
-                            title=f"{_ss_label} Page Accessible",
+                            title="Sensitive File Exposed: Status Page Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"curl -sk {_gp_base}{_ss_path}",
                             risk="MEDIUM",
@@ -9234,7 +9256,7 @@ def probe_uncertain_and_nonstandard_ports(
                             _gap24_file.write_text(
                                 "\n".join(_gap24_lines), encoding="utf-8")
                             output_mgr.log_finding(
-                                title=f"Enumeration: SMTP {_smtp_label} User Enumeration Enabled",
+                                title=("Enumeration: SMTP User Enumeration Possible via VRFY" if _smtp_label == "VRFY" else "Enumeration: SMTP Mailing List Enumeration via EXPN"),
                                 ip=ip, port=_port, hostname=hostname,
                                 command=f"echo '{_smtp_label} {_smtp_user}' | nc {ip} {_port}",
                                 risk="MEDIUM",
@@ -9390,7 +9412,7 @@ def probe_uncertain_and_nonstandard_ports(
         _std_port = _STANDARD_PORT_FOR_SERVICE.get(_service)
         if _std_port and _port != _std_port and not _is_web_via_name:
             output_mgr.log_finding(
-                title=f"Non-Standard Port for {_service.upper()}",
+                title="Discovery: Service on Non-Standard Port",
                 ip=ip, port=_port, hostname=hostname,
                 command=f"# service identification on {ip}:{_port}",
                 risk="INFO",
@@ -9549,7 +9571,7 @@ def probe_uncertain_and_nonstandard_ports(
                         if len(_ai_mods) > 10:
                             _model_list_str += f" (+{len(_ai_mods)-10} more)"
                         output_mgr.log_finding(
-                            title="AI Model Inventory Disclosed",
+                            title="AI/ML: AI Model Inventory Disclosed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# AI model enumeration {ip}:{_port}",
                             risk="MEDIUM",
@@ -9572,7 +9594,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-004: Version Disclosed
                     if _ai_ver:
                         output_mgr.log_finding(
-                            title="AI Service Version Disclosed",
+                            title="AI/ML: AI Service Version Disclosed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# AI version check {ip}:{_port}",
                             risk="LOW",
@@ -9597,7 +9619,7 @@ def probe_uncertain_and_nonstandard_ports(
                     _ai_std_ports = _AI_STANDARD_PORTS.get(_ai_svc, ())
                     if _ai_std_ports and _port not in _ai_std_ports:
                         output_mgr.log_finding(
-                            title="Non-Standard AI Service Port",
+                            title="AI/ML: Non-Standard AI Service Port",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# AI port check {ip}:{_port}",
                             risk="INFO",
@@ -9635,7 +9657,7 @@ def probe_uncertain_and_nonstandard_ports(
                         if len(_mcp_tools_list) > 15:
                             _tool_names += f" (+{len(_mcp_tools_list)-15} more)"
                         output_mgr.log_finding(
-                            title="MCP Tool Listing Exposed",
+                            title="AI/ML: MCP Tool Listing Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# MCP tool enum {ip}:{_port}",
                             risk="MEDIUM",
@@ -9659,7 +9681,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-007: MCP Exec-Capable Tool Exposed
                     if _mcp_exec_list:
                         output_mgr.log_finding(
-                            title="MCP Exec-Capable Tool Exposed",
+                            title="AI/ML: MCP Exec-Capable Tool Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# MCP exec tool check {ip}:{_port}",
                             risk="CRITICAL",
@@ -9685,7 +9707,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-008: MCP JSON-RPC Endpoint Exposed
                     if _mcp_jsonrpc_flag:
                         output_mgr.log_finding(
-                            title="MCP JSON-RPC Endpoint Exposed",
+                            title="AI/ML: MCP JSON-RPC Endpoint Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# MCP JSON-RPC probe {ip}:{_port}",
                             risk="HIGH",
@@ -9710,7 +9732,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-009: MCP SSE Transport Exposed
                     if _mcp_sse_flag:
                         output_mgr.log_finding(
-                            title="MCP SSE Transport Exposed",
+                            title="AI/ML: MCP SSE Transport Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# MCP SSE probe {ip}:{_port}",
                             risk="MEDIUM",
@@ -9735,7 +9757,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-010: Environment Variables Exposed
                     if _mcp_env_flag:
                         output_mgr.log_finding(
-                            title="Environment Variables Exposed",
+                            title="Information Disclosure: Environment Variables Exposed",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# env probe {ip}:{_port}",
                             risk="HIGH",
@@ -9759,7 +9781,7 @@ def probe_uncertain_and_nonstandard_ports(
                     # SS-AI-011: Secrets in Debug/Environment Response
                     if _mcp_secrets:
                         output_mgr.log_finding(
-                            title="Secrets in Debug/Environment Response",
+                            title="Information Disclosure: Secrets in Debug/Environment Response",
                             ip=ip, port=_port, hostname=hostname,
                             command=f"# secret scan {ip}:{_port}",
                             risk="CRITICAL",
@@ -11014,7 +11036,7 @@ def _port_scan_worker(
                         port=port, body_snippet=_ph_body[:4096])
                     if _ph_cls and _ph_cls in _ADMIN_CONSOLE_LABELS:
                         output_mgr.log_finding(
-                            title="Admin Endpoint Exposed",
+                            title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                             ip=ip, port=port, hostname=hostname,
                             command=f"HTTP GET {_http_url}",
                             risk="INFO",
@@ -12092,7 +12114,7 @@ def _port_scan_worker(
                                     if l.strip().startswith("|") and "/" in l]
                     if _tftp_files:
                         output_mgr.log_finding(
-                            title="TFTP Service Accessible — Files Retrievable",
+                            title="TFTP: Files Retrievable",
                             ip=ip, port=port, command=" ".join(_tftp_cmd),
                             hostname=hostname, risk="MEDIUM",
                             description=(
@@ -12108,7 +12130,7 @@ def _port_scan_worker(
                         )
                     else:
                         output_mgr.log_finding(
-                            title="TFTP Service Detected",
+                            title="Discovery: TFTP Service Detected",
                             ip=ip, port=port, command=" ".join(_tftp_cmd),
                             hostname=hostname, risk="INFO",
                             description=(
@@ -12385,7 +12407,7 @@ def _port_scan_worker(
                 # Scope-aware risk: cleartext protocols are HIGH externally
                 _insec_risk = "HIGH" if output_mgr.scope == "ext" else "MEDIUM"
                 output_mgr.log_finding(
-                    title="Insecure Protocol Detected",
+                    title="Insecure Protocol Detected: Cleartext Service Exposed",
                     ip=ip, port=port,
                     command=nmap_cmd_ref,
                     hostname=hostname,
@@ -12741,7 +12763,7 @@ def probe_dns_axfr(domain: str, ns_host: str, *,
             record_count = sum(1 for line in res.stdout.splitlines()
                                 if line and not line.startswith(";"))
             output_mgr.log_finding(
-                title=f"Enumeration: DNS Zone Transfer (AXFR) Permitted — {domain}",
+                title="Enumeration: DNS Zone Transfer (AXFR) Permitted",
                 ip=ns_host, port=53, command=" ".join(cmd),
                 hostname=domain, risk="HIGH",
                 description=(
@@ -12891,7 +12913,7 @@ def nmap_ipv6_scan(ip6: str, output_dir: "Path", output_mgr,
         if open_ports:
             ports_summary = ", ".join(f"{p}/{proto} ({svc})" for p, proto, svc in open_ports[:20])
             output_mgr.log_finding(
-                title=f"IPv6 Services Reachable on {ip6}",
+                title="Discovery: IPv6 Services Reachable",
                 ip=ip6, port=0, command=" ".join(cmd),
                 hostname="", risk="INFO",
                 description=(
@@ -13029,7 +13051,7 @@ def probe_ldap_null_bind(ip: str, port: int, *, output_dir: "Path",
             body += f"\n\n── Anonymous Enumeration ──\n{_enum_body[:6000]}"
 
             output_mgr.log_finding(
-                title=f"LDAP: Anonymous Enumeration — {len(_enum_users)} Users, {len(_enum_groups)} Groups Discovered",
+                title="LDAP: Anonymous Enumeration — Users and Groups Discovered",
                 ip=ip, port=port,
                 command=f"ldap3 anonymous enumeration {ip}:{port}",
                 hostname="", risk="MEDIUM",
@@ -13128,7 +13150,7 @@ def probe_asrep_roast(dc_ip: str, domain: str, users: list[str], *,
                 m = re.match(r"\$krb5asrep\$\d+\$([^@]+)@", h)
                 if m: users_with_no_preauth.append(m.group(1))
             output_mgr.log_finding(
-                title=f"Enumeration: AS-REP Roastable Users on {domain} ({len(hashes)} hashes captured)",
+                title="Active Directory: AS-REP Roastable Account Identified",
                 ip=dc_ip, port=88, command=" ".join(cmd),
                 hostname=domain, risk="HIGH",
                 description=(
@@ -13633,7 +13655,7 @@ def run_nuclei(
                 _nc_tag_set = {t.lower().strip() for t in _nc_tag_list if isinstance(t, str)}
                 if "exposed-panels" in _nc_tag_set:
                     output_mgr.log_finding(
-                        title="Admin Endpoint Exposed",
+                        title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                         ip=ip, port=port, hostname=None,
                         command=cmd, risk="INFO",
                         description=(
@@ -14081,7 +14103,7 @@ def run_sslscan(ip: str, port: int, sslscan_path: str, timeout: int = 120,
                             )
                             continue
                         output_mgr.log_finding(
-                            title="Deprecated Protocol Enabled",
+                            title=_ss3_proto_finding_title(proto),
                             ip=ip, port=port, command=cmd, hostname=hostname,
                             risk=_proto_risk(proto),
                             description=f"sslscan: {proto} is enabled on {ip}:{port}",
@@ -14116,7 +14138,7 @@ def run_sslscan(ip: str, port: int, sslscan_path: str, timeout: int = 120,
                 is_weak = _RE_WEAK_CIPHER.search(_cn) or _cbits < 128
                 if is_weak:
                     output_mgr.log_finding(
-                        title="Weak Cipher Identified",
+                        title="SSL/TLS Ciphers: Weak Cipher Suite Enabled",
                         ip=ip, port=port, command=cmd, hostname=hostname,
                         risk="HIGH" if _ss_is_ext else "MEDIUM",
                         description=f"sslscan: Weak cipher suite accepted: {_cn} ({_cbits} bit)",
@@ -14174,7 +14196,7 @@ def run_sslscan(ip: str, port: int, sslscan_path: str, timeout: int = 120,
             if _cbc_ciphers:
                 _l13_risk = "MEDIUM" if output_mgr.scope == "ext" else "LOW"
                 output_mgr.log_finding(
-                    title="SSL/TLS Vulnerability (Potential): Lucky13",
+                    title="SSL/TLS Vulnerability: SSL/TLS Vulnerability (Potential)",
                     ip=ip, port=port, command=cmd, hostname=hostname, risk=_l13_risk,
                     description=(
                         "sslscan: CBC cipher suites accepted — "
@@ -14514,7 +14536,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                     })
                     if output_mgr:
                         output_mgr.log_finding(
-                            title="Weak Cipher Identified",
+                            title="SSL/TLS Ciphers: Weak Cipher Suite Enabled",
                             ip=ip, port=port, command=cmd, hostname=hostname,
                             risk=_ts_scope_risk,
                             description=f"Weak cipher category offered on {ip}:{port}: {cat_name}",
@@ -14549,7 +14571,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                     })
                     if output_mgr:
                         output_mgr.log_finding(
-                            title="Weak Cipher Identified",
+                            title="SSL/TLS Ciphers: Weak Cipher Suite Enabled",
                             ip=ip, port=port, command=cmd, hostname=hostname,
                             risk=sev,
                             description=f"Weak cipher suite(s) accepted on {ip}:{port}",
@@ -14628,7 +14650,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                         "TLSv1.1": "TLS 1.1 is deprecated (RFC 8996) and lacks the cipher suite improvements of TLS 1.2. Industry standards (PCI-DSS, NIST SP 800-52r2) require disabling TLS 1.1.",
                     }
                     output_mgr.log_finding(
-                        title="Deprecated Protocol Enabled",
+                        title=_ss3_proto_finding_title(proto_name),
                         ip=ip, port=port, command=cmd, hostname=hostname,
                         risk=_proto_risk(proto_name),
                         description=_PROTO_DESCS.get(_norm_proto, f"{_norm_proto} is a deprecated protocol version that is no longer considered secure. Disable it and enforce TLS 1.2 or higher."),
@@ -14742,7 +14764,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                     if _tsf_id_base in _TESTSSL_PROTO_IDS:
                         if "not offered" in _tsf_finding_lo:
                             continue  # protocol is correctly absent — no finding
-                        _tsf_title = "Deprecated Protocol Enabled"
+                        _tsf_title = _ss3_proto_finding_title(_TESTSSL_PROTO_IDS[_tsf_id_base])
                         _tsf_affected = f"{_TESTSSL_PROTO_IDS[_tsf_id_base]} ({_tsf_affected or f'{ip}:{port}'})"
                         _tsf_risk  = _proto_risk(_TESTSSL_PROTO_IDS[_tsf_id_base])
                         _tsf_cve   = _TESTSSL_CVES_JSON.get(_tsf_id_base, "")
@@ -14767,7 +14789,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                             _tsf_risk  = "LOW"
                         # ── Potential vulnerability — rename format ────────────
                         elif "potentially vulnerable" in _tsf_finding_lo:
-                            _tsf_title = f"SSL/TLS Vulnerability (Potential): {_tsf_id_base}"; _tsf_affected = f"{_tsf_id} ({_tsf_affected or f'{ip}:{port}'})"
+                            _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability (Potential)"; _tsf_affected = f"{_tsf_id} ({_tsf_affected or f'{ip}:{port}'})"
                             _tsf_risk  = "INFO"
                         # ── Cipher: No Cipher Order Configured ────────────────
                         elif _tsf_id_base.startswith("cipher_order"):
@@ -14967,14 +14989,14 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                             if "not vulnerable" in _tsf_finding_lo:
                                 continue
                             if "potentially" in _tsf_finding_lo:
-                                _tsf_title = "SSL/TLS Vulnerability (Potential): Lucky13"
+                                _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability (Potential)"
                             else:
-                                _tsf_title = f"SSL/TLS Vulnerability: {_tsf_id_base}"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
+                                _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
                             _tsf_risk  = "MEDIUM" if _is_ext else "LOW"
                         elif _tsf_id_base == "SWEET32":
                             if "not vulnerable" in _tsf_finding_lo:
                                 continue
-                            _tsf_title = f"SSL/TLS Vulnerability: {_tsf_id_base}"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
+                            _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
                             _tsf_risk  = "MEDIUM" if _is_ext else "LOW"
                         elif _tsf_id_base == "LOGJAM":
                             if "not vulnerable" in _tsf_finding_lo:
@@ -14983,10 +15005,10 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                             _lj_small_dh = bool(re.search(
                                 r'(?:512|768|1024)\s*(?:bit|b\b)', _tsf_finding_lo))
                             if _lj_has_export or _lj_small_dh:
-                                _tsf_title = f"SSL/TLS Vulnerability: {_tsf_id_base}"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
+                                _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
                                 _tsf_risk  = "HIGH" if _is_ext else "MEDIUM"
                             else:
-                                _tsf_title = f"SSL/TLS Vulnerability (Potential): {_tsf_id_base}"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
+                                _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability (Potential)"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
                                 _tsf_risk  = "INFO"
                                 _tsf_finding = (
                                     "(Potential) testssl flagged LOGJAM due to a "
@@ -15039,7 +15061,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                                 _tsf_title = "SSL/TLS Forward Secrecy: Not Supported"
                                 _tsf_risk  = "MEDIUM" if _is_ext else "LOW"
                             else:
-                                _tsf_title = f"SSL/TLS Forward Secrecy: {_tsf_id_base}"
+                                _tsf_title = "SSL/TLS Forward Secrecy: Not Supported"
                                 _tsf_risk  = "LOW"
                         else:
                             # Generic fallback — suppress clean results and INFO noise
@@ -15049,7 +15071,7 @@ def run_testssl(ip: str, port: int, testssl_path: str, timeout: int = 300,
                             if ("not offered" in _tsf_finding_lo
                                     or "not vulnerable" in _tsf_finding_lo):
                                 continue
-                            _tsf_title = f"SSL/TLS Vulnerability: {_tsf_id_base}"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
+                            _tsf_title = "SSL/TLS Vulnerability: SSL/TLS Vulnerability"; _tsf_affected = f"{_tsf_id_base} ({_tsf_affected or f'{ip}:{port}'})"
                             if _tsf_risk in ("HIGH", "CRITICAL") and not _is_ext:
                                 _tsf_risk = {"CRITICAL": "HIGH", "HIGH": "MEDIUM"}.get(_tsf_risk, _tsf_risk)
 
@@ -15368,7 +15390,7 @@ def run_openssl_showcerts(
                     _weak = (_is_rsa and pk_bits < 2048) or (_is_ec and pk_bits < 256)
                     if _weak and cert["pem_index"] > 0:
                         output_mgr.log_finding(
-                            title=f"SSL/TLS Certificate Chain: {pos} Certificate Weak Key",
+                            title="SSL/TLS Certificate Chain: Weak Key",
                             ip=ip, port=port, command=cmd, hostname=hostname,
                             risk="MEDIUM" if _is_ext else "LOW",
                             description=(
@@ -15393,7 +15415,7 @@ def run_openssl_showcerts(
                     if not _is_ext and _exp_risk == "HIGH":
                         _exp_risk = "MEDIUM"
                     output_mgr.log_finding(
-                        title=f"SSL/TLS Certificate Chain: {pos} Certificate Expired",
+                        title="SSL/TLS Certificate Chain: Certificate Expired",
                         ip=ip, port=port, command=cmd, hostname=hostname,
                         risk=_exp_risk,
                         description=(
@@ -15419,7 +15441,7 @@ def run_openssl_showcerts(
                 sig = cert.get("sig_alg", "").lower()
                 if "sha1" in sig and not cert.get("is_self_signed"):
                     output_mgr.log_finding(
-                        title=f"SSL/TLS Certificate Chain: {pos} Certificate Uses SHA-1 Signature",
+                        title="SSL/TLS Certificate Chain: Certificate Uses SHA-1 Signature",
                         ip=ip, port=port, command=cmd, hostname=hostname,
                         risk="MEDIUM" if _is_ext else "LOW",
                         description=(
@@ -15464,7 +15486,7 @@ def run_openssl_showcerts(
             # code 2 = unable to get issuer cert, code 20 = unable to get local issuer
             if result["verify_code"] in (2, 20, 21):
                 output_mgr.log_finding(
-                    title="SSL/TLS Certificate Chain: Incomplete Certificate Chain",
+                    title="SSL/TLS Certificate: Chain Incomplete",
                     ip=ip, port=port, command=cmd, hostname=hostname,
                     risk="MEDIUM" if _is_ext else "LOW",
                     description=(
@@ -17897,7 +17919,7 @@ def run_ssh_audit(
             else:
                 risk = "MEDIUM"
             output_mgr.log_finding(
-                title="SSH Vulnerability",
+                title="SSH Vulnerability: SSH Vulnerability",
                 ip=ip, port=port, hostname=hostname,
                 command=cmd_str,
                 risk=risk,
@@ -19405,7 +19427,7 @@ def query_vulners(
         if v.get("desc"):
             _vuln_out_lines.append(f"Description: {v['desc'][:600]}")
         output_mgr.log_finding(
-            title=f"CVE: {v['id']} — {software_name} {version}",
+            title="Known Vulnerability: Known CVE Vulnerability Detected",
             ip=ip, port=port, hostname=hostname, command=method,
             risk=v["risk"],
             description=v["desc"] or v["title"],
@@ -19985,7 +20007,7 @@ def correlate_software_cves(
         _sw_inv_rel = str(output_mgr.software_inventory.relative_to(output_mgr.root))
 
         output_mgr.log_finding(
-            title=f"Vulnerability (Version Based): {name} {version}",
+            title="Known Vulnerability: Version-Based Vulnerability Detected",
             ip=ip, port=int(port),
             command=f"{source}-cve-correlation: {name} {version}",
             hostname=hostname,
@@ -20250,13 +20272,13 @@ def record_software(
     _sw_inv_rel = str(output_mgr.software_inventory.relative_to(output_mgr.root))
     _is_os_product = bool(_IS_OS_PRODUCT.match(software_name))
     if _is_os_product:
-        _sw_title_prefix = "OS Version Detected"
+        _sw_title_prefix = "Discovery: OS Version Detected"
     elif clean_ver:
-        _sw_title_prefix = "Software Version Detected"
+        _sw_title_prefix = "Discovery: Software Version Detected"
     else:
-        _sw_title_prefix = "Software Detected"
+        _sw_title_prefix = "Discovery: Software Detected"
     output_mgr.log_finding(
-        title=f"{_sw_title_prefix}: {_sw_label}",
+        title=_sw_title_prefix,
         ip=ip,
         port=port,
         command=[],
@@ -20273,7 +20295,7 @@ def record_software(
     if final_os:
         check_os_eol(output_mgr, ip, port, hostname, os_name=final_os, method=method)
         output_mgr.log_finding(
-            title=f"OS Version Detected: {final_os}",
+            title="Discovery: OS Version Detected",
             ip=ip,
             port=port,
             command=[],
@@ -20534,7 +20556,7 @@ def check_eol_and_vulns(
                 _vuln_src = method.split()[0].lower() if method else "nmap"
                 _vuln_inv_rel = _eol_evidence_file(output_mgr, ip, port)
                 output_mgr.log_finding(
-                    title="Known Vulnerability",
+                    title="Known Vulnerability: Known Vulnerability",
                     ip=ip, port=port, hostname=hostname,
                     command=method, risk="CRITICAL",
                     description=cve_desc,
@@ -22020,7 +22042,7 @@ def take_web_screenshot(
                 if "bibustkserver" in _b_low or "cognos" in _b_low:
                     _soap_svc = "IBM Cognos BI Server"
                 output_mgr.log_finding(
-                    title=f"Information Disclosure: {_soap_svc} Internal Error Details",
+                    title="Information Disclosure: SOAP Service Internal Error Details",
                     ip=ip, port=port, hostname=hostname,
                     command=f"screenshot {url}", risk="INFO",
                     description=(
@@ -22037,7 +22059,7 @@ def take_web_screenshot(
             # VMware ESXi management interface
             if "esxi host client" in _b_low or ("vmware" in _b_low and "esxi" in _b_low):
                 output_mgr.log_finding(
-                    title="Admin Endpoint Exposed",
+                    title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                     ip=ip, port=port, hostname=hostname,
                     command=f"screenshot {url}", risk="INFO",
                     description=(
@@ -22136,7 +22158,7 @@ def take_web_screenshot(
         # ── Generic admin console discovery from classification ──────────
         if _sc_cls and _sc_cls in _ADMIN_CONSOLE_LABELS:
             output_mgr.log_finding(
-                title="Admin Endpoint Exposed",
+                title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                 ip=ip, port=port, hostname=hostname,
                 command=f"screenshot {url}", risk="INFO",
                 description=(
@@ -23006,7 +23028,7 @@ def run_ftp_default_cred_check(
     for uname, pwd in found:
         cmd_ref = f"ftp-default-cred-check {ip}:{port} {uname}:{pwd}"
         output_mgr.log_finding(
-            title="FTP Default Credentials Accepted",
+            title="Authentication: Default Credentials Accepted",
             ip=ip, port=port, hostname=hostname,
             command=cmd_ref,
             risk="CRITICAL" if scope == "ext" else "HIGH",
@@ -23282,7 +23304,7 @@ def run_rpc_null_session(
             except Exception:
                 _rpc_rel = None
             output_mgr.log_finding(
-                title="RPC: Null Session Permitted",
+                title="RPC: RPC Null Session Permitted",
                 ip=ip, port=port,
                 command=cmd,
                 hostname=hostname,
@@ -23739,7 +23761,7 @@ def run_smb_share_deep_enum(
 
     # Enrichment finding: share directory summary
     output_mgr.log_finding(
-        title=f"Enumeration: SMB Share: \\\\{ip}\\{share}",
+        title="SMB Vulnerability: SMB Share Enumerated",
         ip=ip, port=port,
         command=f"smbclient //{ip}/{share} -c 'recurse; ls'",
         hostname=hostname,
@@ -23768,7 +23790,7 @@ def run_smb_share_deep_enum(
             for h in _hits
         ) else "HIGH" if _hits else "MEDIUM"
         output_mgr.log_finding(
-            title=f"Sensitive File on SMB Share: {_sf['path']}",
+            title="Sensitive File Exposed: Sensitive File on SMB Share",
             ip=ip, port=port,
             command=f"smbclient //{ip}/{share}",
             hostname=hostname,
@@ -24472,7 +24494,7 @@ def check_tomcat_manager(
             _tom_rel = None
 
         output_mgr.log_finding(
-            title="Admin Endpoint Exposed",
+            title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
             ip=ip,
             port=port,
             command=f"HTTP GET {url}",
@@ -24724,7 +24746,7 @@ def check_default_webpage(
         port=port, body_snippet=body[:4096])
     if _cdw_cls and _cdw_cls in _ADMIN_CONSOLE_LABELS:
         output_mgr.log_finding(
-            title="Admin Endpoint Exposed",
+            title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
             ip=ip, port=port, hostname=hostname,
             command=f"HTTP GET {url}",
             risk="INFO",
@@ -25117,7 +25139,7 @@ def run_shcheck(
                     f"({risk}) on {ip}:{port}{Style.RESET_ALL}"
                 )
                 output_mgr.log_finding(
-                    title=f"Missing Security Header: {header_name}",
+                    title=_ss3_sechdr_title(header_name),
                     ip=ip, port=port, hostname=hostname,
                     risk=risk,
                     command=cmd_str,
@@ -25160,7 +25182,7 @@ def run_shcheck(
                 f"({risk}) on {ip}:{port}{Style.RESET_ALL}"
             )
             output_mgr.log_finding(
-                title=f"Missing Security Header: {header_name}",
+                title=_ss3_sechdr_title(header_name),
                 ip=ip, port=port, hostname=hostname,
                 risk=risk,
                 command=cmd_str,
@@ -25351,7 +25373,7 @@ def run_gobuster(
         if any(_path_stripped == seg or _path_stripped.endswith(seg)
                for seg in _ADMIN_PATH_SEGS):
             output_mgr.log_finding(
-                title="Admin Endpoint Exposed",
+                title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                 ip=ip, port=port, hostname=hostname,
                 command=" ".join(cmd), risk="INFO",
                 description=(
@@ -27072,7 +27094,7 @@ def log_responder_findings(
         # ── Finding 5: Plaintext credentials ──────────────────────────────
         if cred_lines:
             _write_finding({
-                "title":    "Credential Capture: Responder Plaintext Credential Capture",
+                "title":    "Credential Capture: Responder Captured Plaintext Credentials",
                 "affected": f"Plaintext ({len(cred_lines)} credential(s))",
                 "datetime": ts, "ip": "", "port": 0, "hostname": "",
                 "risk":     "CRITICAL",
@@ -27841,7 +27863,7 @@ def _check_grafana_unauth(
                 data = {}
             if "name" in data and "id" in data:
                 output_mgr.log_finding(
-                    title="Grafana Default Credentials (admin:admin)",
+                    title="Authentication: Default Credentials Accepted",
                     ip=ip, port=port, hostname=hostname,
                     command=f"curl -sk -H 'Authorization: Basic YWRtaW46YWRtaW4=' http://{ip}:{port}/api/org",
                     risk="CRITICAL",
@@ -29118,7 +29140,7 @@ def run_nfs_enum(
                         for h in _hits
                     ) else "HIGH" if _hits else "MEDIUM"
                     output_mgr.log_finding(
-                        title=f"Sensitive File on NFS: {_sf['path']}",
+                        title="Sensitive File Exposed: Sensitive File on NFS Export",
                         ip=ip, port=port,
                         command=f"nfs-rpc-read {ip}:{_nfs_port}{_export_path}",
                         hostname=hostname,
@@ -29270,8 +29292,7 @@ def run_nfs_enum(
         out_file.write_text(_formatted_evidence, encoding="utf-8")
 
         output_mgr.log_finding(
-            title=f"Unauthenticated Access: NFS: Export Accessible"
-                  f"{' — World-Readable' if world else ''}",
+            title="Unauthenticated Access: NFS Export Accessible",
             ip=ip, port=port,
             command=" ".join(cmd),
             hostname=hostname, risk=risk,
@@ -29374,7 +29395,7 @@ def run_webdav_check(
     except Exception:
         _wd_rel = None
     output_mgr.log_finding(
-        title=f"WebDAV Enabled{' — Write Methods Allowed' if write_methods else ''}",
+        title=("Web Misconfiguration: WebDAV Enabled — Write Methods Allowed" if write_methods else "Web Misconfiguration: WebDAV Enabled"),
         ip=ip, port=port,
         command=f"Scattershot-WebDAV-Check OPTIONS/PROPFIND {url}",
         hostname=hostname, risk=risk,
@@ -29504,9 +29525,7 @@ def run_printer_enum(
 
             _risk = "HIGH" if _fs_access else "MEDIUM"
             output_mgr.log_finding(
-                title=f"Network Misconfiguration: JetDirect / PJL Printer Accessible"
-                      f"{'  — Filesystem Access' if _fs_access else ''}"
-                      f"{'  — ' + model_info if model_info else ''}",
+                title=("Network Misconfiguration: JetDirect / PJL Printer Accessible — Filesystem Access" if _fs_access else "Network Misconfiguration: JetDirect / PJL Printer Accessible"),
                 ip=ip, port=port,
                 command=f"Scattershot-PJL-Probe {ip}:{port}",
                 hostname=hostname, risk=_risk,
@@ -29754,7 +29773,7 @@ def run_redis_check(
                     f"(SSH key injection, cron job, web shell)."
                 )
             output_mgr.log_finding(
-                title=f"Redis Unauthenticated Access{' v' + redis_ver if redis_ver else ''}",
+                title="Unauthenticated Access: Redis Unauthenticated Access",
                 ip=ip, port=port,
                 command="Scattershot-Redis-Check",
                 hostname=hostname, risk="CRITICAL",
@@ -30374,7 +30393,7 @@ def check_esxi_fingerprint(
     except Exception:
         _esxi_rel = None
     output_mgr.log_finding(
-        title="Admin Endpoint Exposed",
+        title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
         ip=ip, port=port,
         command=f"Scattershot-ESXi-Fingerprint {scheme}://{ip}:{port}/ui/",
         hostname=hostname, risk=risk,
@@ -30726,7 +30745,7 @@ def run_vnc_check(
                             f"({Path(_vnc_screenshot).name})."
                         )
                     output_mgr.log_finding(
-                        title="Unauthenticated Access: VNC: No Authentication Required",
+                        title="Unauthenticated Access: VNC No Authentication Required",
                         ip=ip, port=port,
                         command="Scattershot-VNC-Handshake",
                         hostname=hostname, risk="CRITICAL",
@@ -30765,7 +30784,7 @@ def run_vnc_check(
                         pass
                 else:
                     output_mgr.log_finding(
-                        title="VNC: Authentication Required But Accessible",
+                        title="Discovery: VNC Authentication Required But Accessible",
                         ip=ip, port=port,
                         command="Scattershot-VNC-Handshake",
                         hostname=hostname, risk="INFO",
@@ -30846,7 +30865,7 @@ def run_winrm_check(
 
         if status in (200, 202) and "Identify" in resp.text:
             output_mgr.log_finding(
-                title="Unauthenticated Access: WinRM: No Authentication Required",
+                title="Unauthenticated Access: WinRM No Authentication Required",
                 ip=ip, port=port,
                 command=f"HTTP POST {url}",
                 hostname=hostname, risk="CRITICAL",
@@ -31136,7 +31155,7 @@ def run_k8s_check(
                 lines.append(f"/pods status: {pods_resp.status_code}")
                 if pods_resp.status_code == 200:
                     output_mgr.log_finding(
-                        title="Unauthenticated Access: Kubelet API: Unauthenticated Access",
+                        title="Unauthenticated Access: Kubelet API Unauthenticated",
                         ip=ip, port=port,
                         command=f"HTTP GET {base_url}/pods",
                         hostname=hostname, risk="CRITICAL",
@@ -31226,7 +31245,7 @@ def run_k8s_check(
                         pass
 
                     output_mgr.log_finding(
-                        title="Unauthenticated Access: Kubernetes API: Unauthenticated Access",
+                        title="Unauthenticated Access: Kubernetes API Unauthenticated",
                         ip=ip, port=port,
                         command=f"HTTP GET {base_url}/api",
                         hostname=hostname, risk="CRITICAL",
@@ -32015,7 +32034,7 @@ def run_mqtt_check(
                     f"  {Fore.RED}[!!] MQTT NO AUTH on {ip}:{port}{Style.RESET_ALL}"
                 )
                 output_mgr.log_finding(
-                    title="IoT: MQTT Broker: No Authentication Required",
+                    title="IoT: MQTT Broker No Authentication Required",
                     ip=ip, port=port,
                     command="Scattershot-MQTT-CONNECT",
                     hostname=hostname, risk="HIGH",
@@ -32125,7 +32144,7 @@ def run_amqp_check(
                     pass
                 rmq_version = mgmt_data.get("rabbitmq_version", "?")
                 output_mgr.log_finding(
-                    title="RabbitMQ: Default Credentials (guest/guest)",
+                    title="Authentication: Default Credentials Accepted",
                     ip=ip, port=port,
                     command=f"HTTP GET {mgmt_url} (auth=guest:guest)",
                     hostname=hostname, risk="CRITICAL",
@@ -32167,7 +32186,7 @@ def run_amqp_check(
                     pass
             elif resp.status_code == 401:
                 output_mgr.log_finding(
-                    title="Admin Endpoint Exposed",
+                    title="Exposed Admin/Debug Endpoint: Admin Endpoint Exposed",
                     ip=ip, port=port,
                     command=f"HTTP GET {mgmt_url}",
                     hostname=hostname, risk="INFO",
@@ -32352,7 +32371,7 @@ def run_mail_starttls_check(
 
         if not has_starttls:
             output_mgr.log_finding(
-                title=f"{proto.upper()}: STARTTLS Not Supported",
+                title=("Insecure Protocol Detected: POP3 STARTTLS Not Supported" if proto == "pop3" else "Insecure Protocol Detected: IMAP STARTTLS Not Supported"),
                 ip=ip, port=port,
                 command=f"Scattershot-{proto.upper()}-STARTTLS",
                 hostname=hostname, risk="MEDIUM",
@@ -32624,7 +32643,7 @@ def run_jenkins_unauth_check(
                 f"  {Fore.RED}[!!] Jenkins Groovy Console OPEN on {base_url}/script{Style.RESET_ALL}"
             )
             output_mgr.log_finding(
-                title="Unauthenticated Access: Jenkins: Unauthenticated Groovy Console (RCE)",
+                title="Unauthenticated Access: Jenkins Unauthenticated Groovy Console (RCE)",
                 ip=ip, port=port,
                 command=f"HTTP GET {base_url}/script",
                 hostname=hostname, risk="CRITICAL",
@@ -32735,7 +32754,7 @@ def run_jenkins_unauth_check(
 
         if manage_resp.status_code == 200 and "manage" in manage_resp.text.lower():
             output_mgr.log_finding(
-                title="Unauthenticated Access: Jenkins: Unauthenticated Management Console",
+                title="Unauthenticated Access: Jenkins Unauthenticated Management Console",
                 ip=ip, port=port,
                 command=f"HTTP GET {base_url}/manage",
                 hostname=hostname, risk="HIGH",
@@ -32809,7 +32828,7 @@ def probe_kerberoast(dc_ip: str, domain: str, *, output_dir: "Path",
                 if m:
                     spn_users.append(m.group(1))
             output_mgr.log_finding(
-                title=f"Kerberoastable Service Accounts on {domain} ({len(hashes)} hashes)",
+                title="Active Directory: Kerberoastable Service Accounts Identified",
                 ip=dc_ip, port=88, command=" ".join(cmd),
                 hostname=domain, risk="HIGH",
                 description=(
@@ -33942,7 +33961,7 @@ def _run_enumdb(ip, port, db_type, output_mgr, enumdb_path, hostname=None, usern
         out_file.write_text(raw, encoding="utf-8")
         if re.search(r'Database|Table|Found|records', raw, re.I):
             output_mgr.log_finding(
-                title=f"{db_type.upper()} Database Enumerated (enumdb)",
+                title="Database: Database Contents Enumerated",
                 ip=ip, port=port, hostname=hostname,
                 command=" ".join(cmd), risk="MEDIUM",
                 description=(
@@ -34718,7 +34737,7 @@ def run_sqlmap(
                     if re.search(r'is vulnerable|Type:.*injection|Payload:|injection point', l, re.IGNORECASE)
                 )[:1500]
                 output_mgr.log_finding(
-                    title="SQL Injection (Error-Based)",
+                    title="Injection: SQL Injection Vulnerability",
                     ip=host, port=0, command=" ".join(cmd), risk="CRITICAL",
                     description=(
                         "User-controlled input is incorporated into SQL queries without "
@@ -34798,7 +34817,7 @@ def run_xsstrike(
                     l for l in raw.splitlines() if _XS_HIT_RE.search(l)
                 )[:1500]
                 output_mgr.log_finding(
-                    title="Reflected Cross-Site Scripting (XSS)", ip=host, port=0,
+                    title="Injection: Cross-Site Scripting (XSS) Vulnerability", ip=host, port=0,
                     command=" ".join(str(c) for c in cmd), risk="HIGH",
                     description=(
                         "User-controlled input is reflected or stored and rendered in a "
